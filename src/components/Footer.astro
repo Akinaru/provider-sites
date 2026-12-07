@@ -21,8 +21,8 @@ import { provider, slots, siblings, siteUrl } from '../lib/data';
       <p>Our games are for adults only. Please play responsibly. Gambling can be addictive: set limits and seek help if it stops being fun. <a href="/responsible-gaming/">Learn more</a>.</p>
       <div class="end">
         <button class="theme" type="button" aria-label="Switch dark / light mode" title="Dark / light mode">
-          <span class="opt sun" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>Light</span>
-          <span class="opt moon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Dark</span>
+          <span class="opt sun" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span>
+          <span class="opt moon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>
         </button>
       <p class="copy">© {new Date().getFullYear()} {provider.name} · Built on {provider.platform}</p>
       </div>
@@ -43,14 +43,15 @@ import { provider, slots, siblings, siteUrl } from '../lib/data';
   .legal { margin-top: 48px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--on-ink) 14%, transparent); display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; color: var(--sub); font-size: 14px; }
   .legal a { text-decoration: underline; }
   .age { font-family: var(--display); font-size: 15px; border: 2px solid currentColor; border-radius: 50%; width: 46px; height: 46px; display: grid; place-items: center; color: var(--on-ink); }
-  .end { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
-  .theme { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--on-ink) 10%, transparent); }
-  .theme::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--accent); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .end { display: flex; align-items: center; gap: 16px; }
+  .theme { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 2px; border-radius: 999px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-ink) 16%, transparent); opacity: .7; transition: opacity .2s; }
+  .theme:hover { opacity: 1; }
+  .theme::before { content: ''; position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 999px; background: color-mix(in srgb, var(--on-ink) 14%, transparent); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
   :global([data-theme='dark']) .theme::before { transform: translateX(100%); }
-  .opt { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 16px; font-weight: 750; font-size: 14px; color: var(--sub); transition: color .3s; }
-  .opt svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .opt { position: relative; display: grid; place-items: center; width: 26px; height: 22px; color: var(--sub); transition: color .3s; }
+  .opt svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .moon svg { fill: currentColor; stroke: none; }
-  :global(:root:not([data-theme='dark'])) .sun, :global([data-theme='dark']) .moon { color: var(--accent-ink); }
+  :global(:root:not([data-theme='dark'])) .sun, :global([data-theme='dark']) .moon { color: var(--on-ink); }
   @media (max-width: 760px) { .legal { grid-template-columns: auto 1fr; } .end { grid-column: 1 / -1; align-items: flex-start; } }
 </style>
 <script>

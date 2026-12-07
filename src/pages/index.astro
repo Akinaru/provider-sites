@@ -36,12 +36,6 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
       <div class="veil" />
       {slides.length > 1 && <div class="bars">{slides.map((_, i) => <button class="bar-i" data-go={i} aria-label={`Show ${slides[i].slot.name}`}><i /></button>)}</div>}
       <h1 class="sr">{provider.name}: {provider.tagline}, slot game studio</h1>
-      {slides.length > 0 && (
-        <a class="now" href={`/games/${slides[0].slot.slug}/`}>
-          <span class="lab">{slides[0].slot.video ? 'Now playing' : STATUS[slides[0].slot.status]}</span>
-          <b data-now>{slides[0].slot.name}</b> <Icon name="arrow" size={16} />
-        </a>
-      )}
     </section>
 
     <header class="bar">
@@ -110,10 +104,6 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
 <script>
   const slides = [...document.querySelectorAll<HTMLElement>('.hero .slide')];
   const bars = [...document.querySelectorAll<HTMLElement>('.hero .bar-i')];
-  const now = document.querySelector<HTMLElement>('[data-now]');
-  const link = document.querySelector<HTMLAnchorElement>('.hero .now');
-  const lab = link?.querySelector<HTMLElement>('.lab');
-  const meta = JSON.parse(document.getElementById('hero-meta')?.textContent ?? '[]');
   const SHOW = 16000; // ms per slide
   let i = 0, timer = 0;
   const show = (n: number) => {
@@ -129,14 +119,12 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
     const next = slides[(i + 1) % slides.length];
     if (next instanceof HTMLVideoElement) next.preload = 'auto';
     const b = bars[i]; if (b) { b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); }
-    if (meta[i]) { if (now) now.textContent = meta[i].name; if (link) link.href = meta[i].href; if (lab) lab.textContent = meta[i].label; }
     clearTimeout(timer);
     if (slides.length > 1) timer = window.setTimeout(() => show(i + 1), SHOW);
   };
   bars.forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.go))));
   if (slides.length) show(0);
 </script>
-<script type="application/json" id="hero-meta" set:html={JSON.stringify(slides.map((s) => ({ name: s.slot.name, href: `/games/${s.slot.slug}/`, label: s.video ? 'Now playing' : STATUS[s.slot.status] })))} />
 
 <style>
   .hero { position: relative; height: max(540px, calc(100svh - 150px)); border-radius: var(--r); overflow: hidden; background: var(--night); }
@@ -153,13 +141,8 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
   @keyframes fill { to { transform: scaleX(1); } }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @keyframes pop { from { opacity: 0; transform: translateY(24px); } }
-  .now { position: absolute; right: clamp(22px, 3vw, 40px); bottom: clamp(26px, 3vw, 44px); display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-radius: 999px; color: var(--night); background: rgba(255,255,255,.94); backdrop-filter: blur(8px); font-size: 15px; transition: transform .25s; }
-  .now:hover { transform: translateY(-2px); }
-  .now .lab { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-  .now b { font-weight: 800; }
   @media (max-width: 700px) {
-    .now { left: 22px; right: auto; bottom: auto; top: 50px; padding: 10px 14px; font-size: 14px; }
-  }
+    }
 
   .bar { margin-top: 14px; background: var(--paper); border-radius: var(--r); padding: 14px 14px 14px 26px; display: flex; align-items: center; gap: 36px; box-shadow: 0 1px 0 var(--line); }
   .bar nav { display: flex; gap: 28px; font-family: var(--display); font-size: 15px; color: var(--muted); }
