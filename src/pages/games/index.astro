@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import GameCard from '../../components/GameCard.astro';
+import { provider, slots, STATUS } from '../../lib/data';
+const present = (Object.keys(STATUS) as (keyof typeof STATUS)[]).filter((k) => slots.some((s) => s.status === k));
+---
+<Base title="All our slot games" description={`Every ${provider.name} slot: ${slots.map((s) => s.name).join(", ")}. Gameplay videos, features, RTP and max win for each game.`} crumbs={[{ name: "Games", path: "/games/" }]} navAlwaysOn>
+  <section class="wrap top">
+    <h1 class="h-xl rv in">The games</h1>
+    <p class="lead">All the {provider.name} slots, from the lab to the casino floor.</p>
+    {present.length > 1 && (
+      <div class="filters chips" role="tablist">
+        <button class="chip on" data-f="all">All · {slots.length}</button>
+        {present.map((k) => <button class="chip" data-f={k}>{STATUS[k]} · {slots.filter((s) => s.status === k).length}</button>)}
+      </div>
+    )}
+  </section>
+  <section class="wrap">
+    {slots.length
+      ? <div class="grid">{slots.map((s) => <GameCard slot={s} />)}</div>
+      : <p class="soon">The first slots are in preparation. Come back soon.</p>}
+  </section>
+</Base>
+<script>
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.filters .chip')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.classList.toggle('on', x === b));
+    document.querySelectorAll<HTMLElement>('.grid .card').forEach((c) => {
+      c.style.display = b.dataset.f === 'all' || c.dataset.status === b.dataset.f ? '' : 'none';
+    });
+  }));
+</script>
+<style>
+  .top { text-align: center; padding: clamp(90px, 11vw, 150px) 0 clamp(50px, 6vw, 80px); }
+  .lead { margin-top: 14px; }
+  .filters { justify-content: center; margin-top: 30px; }
+  .filters .chip { font-size: 14px; padding: 9px 14px; border-radius: 10px; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 64px; padding-bottom: 120px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 44px 28px; } }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  .soon { text-align: center; font-size: 20px; color: var(--muted); padding-bottom: 120px; }
+</style>

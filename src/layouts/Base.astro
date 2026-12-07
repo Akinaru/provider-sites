@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import FloatNav from '../components/FloatNav.astro';
+import Footer from '../components/Footer.astro';
+import { provider, siteUrl, slots } from '../lib/data';
+
+type Crumb = { name: string; path: string };
+const { title, description = provider.description, image, navAlwaysOn = false, jsonld = [], crumbs = [] as Crumb[], ogType = 'website' } = Astro.props;
+const full = title ? `${title} | ${provider.name}` : `${provider.name}: ${provider.tagline} | Slot game studio`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fallback = slots[0] ? `/assets/${slots[0].slug}/key.webp` : `/studios/${provider.id}.svg`;
+const ogImage = new URL(image ?? fallback, Astro.site).href;
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': `${siteUrl(provider)}/#org`,
+  name: provider.name, url: siteUrl(provider), logo: `${siteUrl(provider)}/studios/${provider.id}.svg`,
+  description: provider.description, slogan: provider.tagline,
+  ...(provider.email && { email: provider.email }),
+  sameAs: provider.socials.map((s) => s.url),
+  knowsAbout: ['Slot games', 'Online casino games', 'Game design', 'Game mathematics', 'Game art'],
+};
+const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: provider.name, url: siteUrl(provider), publisher: { '@id': org['@id'] } };
+const breadcrumb = crumbs.length ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Home', path: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, Astro.site).href })),
+} : null;
+const graph = [org, site, breadcrumb, ...jsonld].filter(Boolean);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={provider.keywords.join(', ')} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1" />
+    <meta name="theme-color" content={provider.color} />
+    <meta property="og:site_name" content={provider.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={full} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {provider.mark && <link rel="icon" type="image/svg+xml" href={`/studios/${provider.id}.svg`} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <style set:html={`:root{--accent:${provider.color};--accent-ink:${provider.colorInk}}`} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+  </head>
+  <body>
+    <slot />
+    <Footer />
+    <FloatNav alwaysOn={navAlwaysOn} />
+    <script>
+      const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+      const nav = document.querySelector('nav.float');
+      const hero = document.querySelector('[data-hero]');
+      if (nav && hero) new IntersectionObserver(([e]) => nav.classList.toggle('show', !e.isIntersecting), { threshold: 0.15 }).observe(hero);
+      else nav?.classList.add('show');
+    </script>
+  </body>
+</html>

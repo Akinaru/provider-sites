@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+const path = Astro.url.pathname;
+const { alwaysOn = false } = Astro.props;
+---
+<nav class:list={['float', alwaysOn && 'show']} aria-label="Main">
+  <div class="group">
+    <a href="/studio/" class:list={['item', path.startsWith('/studio') && 'cur']}><Icon name="flask" /> <span>Studio</span></a>
+    <a href="/games/" class:list={['item', path.startsWith('/games') && 'cur']}><Icon name="grid" /> <span>Games</span></a>
+    <a href="/work-with-us/" class:list={['item', path.startsWith('/work-with-us') && 'cur']}><Icon name="spark" /> <span>Work with us</span></a>
+  </div>
+  <a href="/contact/" class="cta">Contact <Icon name="arrow" /></a>
+</nav>
+<style>
+  .float { position: fixed; left: 50%; bottom: 22px; z-index: 50; display: flex; gap: 10px;
+    transform: translate(-50%, 140%); opacity: 0; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .4s; }
+  .float.show { transform: translate(-50%, 0); opacity: 1; }
+  .group { display: flex; gap: 6px; padding: 6px; background: #fff; border-radius: 18px; box-shadow: 0 10px 40px rgba(20,16,50,.16); }
+  .item { display: flex; align-items: center; gap: 8px; padding: 0 18px; height: 58px; border-radius: 13px; background: #eceaf1; font-weight: 750; font-size: 15px; white-space: nowrap; transition: background .2s; }
+  .item:hover { background: var(--chip); }
+  .item.cur { background: var(--ink); color: #fff; }
+  .cta { display: flex; align-items: center; gap: 10px; padding: 0 28px; height: 70px; border-radius: 18px; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 16px; box-shadow: 0 10px 40px rgba(20,16,50,.2); }
+  .cta :global(.arrow) { transition: transform .25s; }
+  .cta:hover :global(.arrow) { transform: translateX(4px); }
+  @media (max-width: 760px) { .item span { display: none; } .item { padding: 0 16px; } .cta { padding: 0 20px; font-size: 15px; } }
+</style>

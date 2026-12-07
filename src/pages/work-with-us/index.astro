@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { provider, slots, asset } from '../../lib/data';
+const services = [
+  { name: 'Custom slots', text: 'A complete original slot built around your idea, your brand or your audience: concept, maths, art, animation, sound and front-end, ready to launch.' },
+  { name: 'Branded games', text: 'Your mascot, your universe or your licence turned into a slot that players recognise at first glance.' },
+  { name: 'Reskins and variations', text: 'A proven game engine with a brand-new world: new characters, new scenes, new symbols and a new name.' },
+  { name: 'Game maths', text: 'Paytables, bonus odds and bet modes, simulated on hundreds of millions of rounds and delivered with full reports.' },
+  { name: 'Art and animation', text: 'Key art, scenes, symbols, logos, characters and win celebrations for your own games.' },
+  { name: 'Stake Engine release', text: 'We know the platform: front-end, maths files, rules, compliance checks and upload, all handled for you.' },
+];
+const deliver = ['Game concept and design document', 'Maths files with full simulation reports', 'All art: key art, scenes, symbols, logo, characters', 'Animations, win celebrations and transitions', 'Music and sound effects', 'Mobile-first front-end, portrait and landscape', 'Game rules in several languages', 'Marketing kit: thumbnails, banners, gameplay video'];
+const process = [
+  { name: 'Brief', text: 'A call to understand your goals, audience, platform and budget. We answer within two working days.' },
+  { name: 'Concept', text: 'We come back with a game concept, a mood board and a first look at the mechanics.' },
+  { name: 'Production', text: 'Maths, art, animation, sound and code, with a playable build to review at every step.' },
+  { name: 'Launch', text: 'Final testing, certification files, release and a marketing kit to promote the game.' },
+];
+const faq = [
+  { q: 'How long does it take to build a custom slot?', a: 'Usually between three and eight weeks, depending on the number of features, bonus games and art scenes. A reskin of an existing engine can be faster.' },
+  { q: 'Do I own the game?', a: 'It depends on the deal: we offer full buy-outs, exclusive licences and revenue-share partnerships. We discuss it at the brief.' },
+  { q: 'Which platforms do you support?', a: `We release on ${provider.platform} and build standard HTML5 games that run on phone, tablet and desktop.` },
+  { q: 'Can you work from my existing art or brand?', a: 'Yes. We can start from your characters, logo and style guide, or create the whole world for you.' },
+  { q: 'How much does a slot cost?', a: 'It depends on the scope. Tell us about your project in the form and we send you a clear quote.' },
+];
+const service = { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Slot game development', provider: { '@type': 'Organization', name: provider.name }, areaServed: 'Worldwide', description: `Custom slot game development by ${provider.name}: game design, maths, art, animation, sound, front-end and release.` };
+const shots = slots.slice(0, 3);
+---
+<Base title="Work with us: custom slot development" description={`${provider.name} builds custom slot games for operators and brands: game design, maths, art, animation, sound and front-end. Tell us about your project.`} crumbs={[{ name: 'Work with us', path: '/work-with-us/' }]} jsonld={[service]} navAlwaysOn>
+  <PageHead kicker="Work with us" title="Let's build your slot" lead={`You have an idea, a brand or a casino. We have a full slot studio. ${provider.name} designs and builds complete slots, from the first sketch to the release.`}>
+    <div class="acts"><a class="btn accent" href="#start">Start a project <Icon name="arrow" /></a><a class="btn ghost" href="/games/">See our games</a></div>
+  </PageHead>
+
+  {shots.length > 0 && <section class="page"><div class="shots">{shots.map((s) => <img src={asset(s.slug, 'card.webp')} alt={`${s.name}, made by ${provider.name}`} loading="lazy" />)}</div></section>}
+
+  <section class="wrap sv">
+    <h2 class="h-lg rv">What we do</h2>
+    <div class="sgrid">{services.map((s, i) => <article class="rv"><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{s.name}</h3><p>{s.text}</p></article>)}</div>
+  </section>
+
+  <section class="wrap dl">
+    <div class="rv"><h2 class="h-lg">What you get</h2><p class="lead">A finished, tested game, plus everything you need to launch it.</p></div>
+    <ul class="rv">{deliver.map((d) => <li><span>✓</span>{d}</li>)}</ul>
+  </section>
+
+  <section class="wrap pr">
+    <h2 class="h-lg rv">How it works</h2>
+    <ol>{process.map((p, i) => <li class="rv"><span class="n">{i + 1}</span><h3>{p.name}</h3><p>{p.text}</p></li>)}</ol>
+  </section>
+
+  <section class="wrap start" id="start">
+    <div class="side rv">
+      <h2 class="h-lg">Tell us about your project</h2>
+      <p class="lead">A few lines are enough. We answer within two working days with questions, ideas and a first estimate.</p>
+    </div>
+    <div class="rv"><ContactForm topic="project" /></div>
+  </section>
+
+  <Faq items={faq} title="Working together" />
+  <div style="height:100px" />
+</Base>
+<style>
+  .acts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .shots img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r); }
+  @media (max-width: 700px) { .shots { grid-template-columns: 1fr; } .shots img:not(:first-child) { display: none; } }
+  .sv, .dl, .pr, .start { padding-top: clamp(80px, 10vw, 140px); }
+  .sgrid { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 1000px) { .sgrid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .sgrid { grid-template-columns: 1fr; } }
+  .sgrid article { background: var(--paper); border-radius: var(--r); padding: 28px; min-height: 230px; display: flex; flex-direction: column; gap: 10px; transition: transform .3s; }
+  .sgrid article:hover { transform: translateY(-4px); }
+  .sgrid h3 { margin-top: auto; }
+  .n { font-family: var(--display); color: var(--accent); font-size: 15px; }
+  h3 { font-weight: 800; font-size: 21px; text-transform: uppercase; }
+  .sgrid p, .pr p { color: var(--muted); }
+  .dl { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
+  .dl .lead { margin-top: 14px; }
+  .dl ul { list-style: none; background: var(--ink); color: #fff; border-radius: var(--r); padding: 30px; display: grid; gap: 14px; }
+  .dl li { display: flex; gap: 14px; font-weight: 650; font-size: 18px; }
+  .dl li span { color: var(--accent); filter: brightness(1.5); font-weight: 900; }
+  @media (max-width: 900px) { .dl { grid-template-columns: 1fr; } }
+  .pr ol { list-style: none; margin-top: 36px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: s; }
+  .pr li { background: var(--paper); border-radius: var(--r); padding: 26px; display: flex; flex-direction: column; gap: 10px; position: relative; }
+  .pr li .n { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 18px; margin-bottom: 8px; }
+  @media (max-width: 1000px) { .pr ol { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .pr ol { grid-template-columns: 1fr; } }
+  .start { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start; scroll-margin-top: 20px; }
+  .side { position: sticky; top: 30px; }
+  .side .lead { margin-top: 14px; }
+  @media (max-width: 900px) { .start { grid-template-columns: 1fr; } .side { position: static; } }
+</style>

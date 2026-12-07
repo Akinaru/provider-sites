@@ -1,0 +1,19 @@
+---
+import { provider as current, type Provider } from '../lib/data';
+const { size = 34, color = 'currentColor', word = true, p = current } = Astro.props as { size?: number; color?: string; word?: boolean; p?: Provider };
+const mark = p.mark ? `/studios/${p.id}.svg` : '';
+---
+<span class="brand" style={`--s:${size}px;color:${color}`}>
+  {mark
+    ? <i class="mark" style={`-webkit-mask-image:url(${mark});mask-image:url(${mark})`} />
+    : <i class="mark dot" style={`background:${p.color}`} />}
+  {word && <b>{p.name}</b>}
+</span>
+<style>
+  .brand { display: inline-flex; align-items: center; gap: calc(var(--s) * .32); }
+  .mark { width: calc(var(--s) * .9); height: var(--s); background: currentColor; flex: none;
+    -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center; }
+  .mark.dot { width: calc(var(--s) * .7); height: calc(var(--s) * .7); border-radius: 30%; }
+  b { font-family: var(--display); font-weight: 400; font-size: calc(var(--s) * .66); letter-spacing: .01em; white-space: nowrap; }
+</style>

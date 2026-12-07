@@ -1,0 +1,41 @@
+---
+import Brand from './Brand.astro';
+import { provider, slots, siblings, siteUrl } from '../lib/data';
+---
+<footer class="page">
+  <div class="foot">
+    <div class="top">
+      <div class="id">
+        <Brand size={52} />
+        <p class="tag">{provider.tagline}</p>
+        <p class="desc">{provider.description}</p>
+      </div>
+      <div class="cols">
+        <div><h4>Games</h4>{slots.map((s) => <a href={`/games/${s.slug}/`}>{s.name}</a>)}<a href="/games/">All games</a></div>
+        <div><h4>Studio</h4><a href="/studio/">About {provider.name}</a><a href="/work-with-us/">Work with us</a><a href="/contact/">Contact</a><a href="/responsible-gaming/">Responsible gaming</a></div>
+        {siblings.length > 0 && <div><h4>Our studios</h4>{siblings.map((p) => <a href={siteUrl(p)}>{p.name}</a>)}</div>}
+      </div>
+    </div>
+    <div class="legal">
+      <span class="age">18+</span>
+      <p>Our games are for adults only. Please play responsibly. Gambling can be addictive: set limits and seek help if it stops being fun. <a href="/responsible-gaming/">Learn more</a>.</p>
+      <p class="copy">© {new Date().getFullYear()} {provider.name} · Built on {provider.platform}</p>
+    </div>
+  </div>
+</footer>
+<style>
+  .foot { background: var(--ink); color: #fff; border-radius: var(--r); padding: clamp(28px, 4vw, 56px); padding-bottom: 130px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+  .id { max-width: 440px; }
+  .tag { margin-top: 12px; color: #b9b5d0; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; }
+  .desc { margin-top: 14px; color: #8d88ab; font-size: 15px; }
+  .cols { display: flex; gap: 64px; flex-wrap: wrap; }
+  .cols div { display: flex; flex-direction: column; gap: 8px; }
+  h4 { font-family: var(--display); font-weight: 400; font-size: 14px; color: #8d88ab; margin-bottom: 6px; }
+  .cols a { font-weight: 650; }
+  .cols a:hover { color: var(--accent); }
+  .legal { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; color: #b9b5d0; font-size: 14px; }
+  .legal a { text-decoration: underline; }
+  .age { font-family: var(--display); font-size: 15px; border: 2px solid currentColor; border-radius: 50%; width: 46px; height: 46px; display: grid; place-items: center; color: #fff; }
+  @media (max-width: 760px) { .legal { grid-template-columns: auto 1fr; } .copy { grid-column: 1 / -1; } }
+</style>

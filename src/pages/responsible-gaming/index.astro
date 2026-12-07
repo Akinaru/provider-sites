@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { provider } from '../../lib/data';
+const blocks = [
+  { t: 'Adults only', p: `${provider.name} games are casino games for adults. They are only offered to players of legal age in the countries where online gambling is allowed.` },
+  { t: 'Play for fun', p: 'Slots are entertainment, not a way to earn money. Every spin is random and the house always keeps an edge over time.' },
+  { t: 'Set your limits', p: 'Decide in advance how much time and money you want to spend, and stop when you reach it. Most casinos let you set deposit, loss and session limits.' },
+  { t: 'Take breaks', p: 'Never chase losses. If you feel upset, tired or tempted to play more than planned, take a break or use the self-exclusion tools of your casino.' },
+  { t: 'Fair games', p: 'Every result comes from the game server, never from the browser. Our maths are tested on hundreds of millions of rounds and the RTP of each mode is published in the game rules.' },
+  { t: 'Get help', p: 'If gambling stops being fun, talk to someone. Free and confidential help is available, for example from BeGambleAware (begambleaware.org), Gamblers Anonymous (gamblersanonymous.org) or Joueurs Info Service in France (09 74 75 13 13).' },
+];
+---
+<Base title="Responsible gaming" description={`Responsible gaming at ${provider.name}: adults only, play for fun, set limits and get help if gambling stops being fun.`} crumbs={[{ name: 'Responsible gaming', path: '/responsible-gaming/' }]} navAlwaysOn>
+  <PageHead kicker="18+" title="Play responsibly" lead="We make games to be enjoyed. Here is how to keep it that way." />
+  <section class="wrap rg">{blocks.map((b) => <article class="rv in"><h2>{b.t}</h2><p>{b.p}</p></article>)}</section>
+  <div style="height:120px" />
+</Base>
+<style>
+  .rg { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  article { background: var(--paper); border-radius: var(--r); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+  h2 { font-weight: 800; font-size: 21px; text-transform: uppercase; }
+  p { color: var(--muted); }
+</style>

@@ -1,0 +1,21 @@
+{
+  "name": "provider-sites",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-assets": "node scripts/prepare.mjs",
+    "dev": "node scripts/prepare.mjs && astro dev --host 127.0.0.1 --port 4321",
+    "build": "node scripts/prepare.mjs && astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "start": "node server.mjs",
+    "serve": "HOST=127.0.0.1 PORT=4331 node server.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.4"
+  },
+  "devDependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "astro": "^7.4.14"
+  }
+}

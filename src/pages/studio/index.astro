@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import Brand from '../../components/Brand.astro';
+import Icon from '../../components/Icon.astro';
+import GameCard from '../../components/GameCard.astro';
+import WorkBanner from '../../components/WorkBanner.astro';
+import Faq from '../../components/Faq.astro';
+import { provider, slots, asset } from '../../lib/data';
+const steps = [
+  { name: 'The story', text: 'A hero, a world and a twist. We write the concept before we write a single line of maths.' },
+  { name: 'Game design', text: 'Grid, pays, features and bonus games are designed to tell the story and to feel fair.' },
+  { name: 'Maths', text: 'Paytables and bonus odds are tuned and simulated on hundreds of millions of rounds, for 96.20% RTP in every mode.' },
+  { name: 'Art & animation', text: 'Scenes, symbols, characters and logos, drawn and animated, then reviewed pixel by pixel in the real game.' },
+  { name: 'Sound & feel', text: 'Music, sound effects, win celebrations and transitions that make each spin feel alive.' },
+  { name: 'Testing & release', text: 'Automated checks, real-phone testing and a full review before the game ships to the casinos.' },
+];
+const shots = slots.slice(0, 4).map((s) => ({ s, src: asset(s.slug, s.poster ?? s.slide ?? 'card.webp') }));
+const faq = [
+  { q: `Who is behind ${provider.name}?`, a: provider.story[1] ?? provider.about },
+  { q: `Does ${provider.name} use templates?`, a: 'No. Each slot gets its own concept, its own art and its own bonus games. The studio shares tools and a common interface between games so that players feel at home, but every world is made for its game.' },
+  { q: `On which platform are ${provider.name} slots released?`, a: `Our slots are released on ${provider.platform} and can be played on phone, tablet and desktop.` },
+  { q: 'Do you work with other companies?', a: 'Yes. We build custom slots for operators, brands and publishers. See the Work with us page or send us a message.' },
+];
+const about = { '@context': 'https://schema.org', '@type': 'AboutPage', name: `About ${provider.name}`, url: new URL('/studio/', Astro.site).href, about: { '@type': 'Organization', name: provider.name } };
+---
+<Base title={`About the studio`} description={`${provider.name}: who we are, how we make our slots and what we believe in. ${provider.description}`} crumbs={[{ name: 'Studio', path: '/studio/' }]} jsonld={[about]} navAlwaysOn>
+  <section class="wrap top">
+    <div class="mk rv in"><Brand size={150} word={false} color="var(--accent)" /></div>
+    <span class="chip on">The studio</span>
+    <h1 class="h-xl">{provider.name}</h1>
+    <p class="tag">{provider.tagline}</p>
+  </section>
+
+  {shots.length > 0 && (
+    <section class="page"><div class="strip" style={`--n:${shots.length}`}>{shots.map(({ s, src }) => <a href={`/games/${s.slug}/`} style={`--c:${s.color}`}><img src={src} alt={`${s.name} by ${provider.name}`} loading="lazy" /><span>{s.name}</span></a>)}</div></section>
+  )}
+
+  <section class="wrap manifesto">
+    <h2 class="h-lg rv">Our story</h2>
+    <div class="cols">{provider.story.map((p, i) => <p class:list={['rv', i === 0 && 'big']}>{p}</p>)}</div>
+  </section>
+
+  <section class="wrap vals">
+    <h2 class="h-lg rv">What we believe in</h2>
+    <div class="vgrid">{provider.values.map((v, i) => <article class="rv"><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{v.name}</h3><p>{v.text}</p></article>)}</div>
+  </section>
+
+  <section class="wrap steps">
+    <h2 class="h-lg rv">How we make a slot</h2>
+    <p class="lead rv">Everything happens in-house, from the first idea to the release.</p>
+    <ol>{steps.map((s, i) => <li class="rv"><span class="n">{String(i + 1).padStart(2, '0')}</span><div><h3>{s.name}</h3><p>{s.text}</p></div></li>)}</ol>
+  </section>
+
+  <section class="wrap nums">
+    <div class="rv"><b>{slots.length}</b><span>{slots.length === 1 ? 'slot' : 'slots'} in our catalogue</span></div>
+    <div class="rv"><b>96.20%</b><span>RTP in every mode</span></div>
+    <div class="rv"><b>5,000×</b><span>max win</span></div>
+    <div class="rv"><b>100%</b><span>made in-house</span></div>
+  </section>
+
+  {slots.length > 0 && (
+    <section class="wrap cat">
+      <div class="ch"><h2 class="h-lg rv">Our games</h2><a class="btn" href="/games/">All the games <Icon name="arrow" /></a></div>
+      <div class="grid">{slots.slice(0, 3).map((s) => <GameCard slot={s} />)}</div>
+    </section>
+  )}
+
+  <WorkBanner />
+  <Faq items={faq} title="About the studio" />
+  <div style="height:100px" />
+</Base>
+<style>
+  .top { text-align: center; padding: clamp(70px, 10vw, 130px) 0 50px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .mk { margin-bottom: 10px; animation: float 6s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-10px) rotate(-2deg); } }
+  .tag { font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+  .strip { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 12px; max-width: calc(var(--n) * 420px); margin-inline: auto; }
+  .strip a { position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 5; background: var(--c); }
+  .strip img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+  .strip a:hover img { transform: scale(1.06); }
+  .strip span { position: absolute; left: 14px; bottom: 14px; background: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 14px; }
+  @media (max-width: 800px) { .strip { grid-template-columns: 1fr 1fr; } .strip a:nth-child(3):last-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; } }
+  .manifesto, .vals, .steps, .cat { padding-top: clamp(80px, 10vw, 140px); }
+  .cols { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; }
+  .cols p { font-size: 19px; color: var(--muted); }
+  .cols p.big { grid-column: 1 / -1; font-size: clamp(24px, 2.4vw, 34px); font-weight: 700; line-height: 1.2; color: var(--ink); letter-spacing: -.01em; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+  .vgrid { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .vgrid article { background: var(--paper); border-radius: var(--r); padding: 26px; min-height: 220px; display: flex; flex-direction: column; gap: 10px; }
+  .vgrid h3 { margin-top: auto; }
+  .n { font-family: var(--display); color: var(--accent); font-size: 15px; }
+  h3 { font-weight: 800; font-size: 21px; text-transform: uppercase; }
+  .vgrid p, .steps p { color: var(--muted); }
+  .steps .lead { margin-top: 12px; }
+  .steps ol { list-style: none; margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+  .steps li { background: var(--paper); border-radius: var(--r); padding: 26px; display: flex; gap: 20px; }
+  .steps li .n { font-size: 34px; line-height: 1; }
+  .steps li div { display: flex; flex-direction: column; gap: 8px; }
+  .nums { padding-top: clamp(70px, 9vw, 120px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .nums div { background: var(--ink); color: #fff; border-radius: var(--r); padding: 26px; min-height: 170px; display: flex; flex-direction: column; justify-content: space-between; }
+  .nums b { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.4vw, 50px); color: var(--accent); line-height: 1; filter: brightness(1.4); }
+  .nums span { color: #b9b5d0; font-weight: 650; }
+  @media (max-width: 800px) { .nums { grid-template-columns: 1fr 1fr; } }
+  .ch { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 40px; flex-wrap: wrap; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 40px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+</style>

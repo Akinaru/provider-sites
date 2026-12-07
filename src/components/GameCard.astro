@@ -1,0 +1,30 @@
+---
+import { asset, STATUS, type Slot } from '../lib/data';
+const { slot, big = false } = Astro.props as { slot: Slot; big?: boolean };
+const extra = slot.tags.length > 3 ? slot.tags.length - 3 : 0;
+---
+<a href={`/games/${slot.slug}/`} class:list={['card rv', big && 'big']} style={`--tone:${slot.color}`} data-status={slot.status}>
+  <div class="pic">
+    <img src={asset(slot.slug, 'card.webp')} alt={slot.name} loading="lazy" width="960" height="540" />
+    {!slot.keyHasLogo && slot.hasLogo && <img class="logo" src={asset(slot.slug, 'logo.webp')} alt="" loading="lazy" />}
+    <span class="go">Discover →</span>
+  </div>
+  <div class="row"><h3>{slot.name}</h3><span class="st">{STATUS[slot.status]}</span></div>
+  <div class="chips">
+    {slot.tags.slice(0, 3).map((t, i) => <span class:list={['chip', i === 0 && 'tone']}>{t}</span>)}
+    {extra > 0 && <span class="chip out">+{extra}</span>}
+  </div>
+</a>
+<style>
+  .card { display: block; }
+  .pic { position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: var(--tone); isolation: isolate; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+  .pic .logo { position: absolute; inset: auto 0 6% 0; margin: auto; width: 56%; height: auto; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
+  .go { position: absolute; right: 14px; bottom: 14px; padding: 10px 16px; border-radius: 999px; background: #fff; font-weight: 800; font-size: 14px; transform: translateY(12px); opacity: 0; transition: .35s cubic-bezier(.2,.8,.2,1); }
+  .card:hover .pic > img:first-child { transform: scale(1.06); }
+  .card:hover .go { transform: none; opacity: 1; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 18px 0 10px; }
+  h3 { font-weight: 800; font-size: 22px; text-transform: uppercase; letter-spacing: -.005em; }
+  .st { font-weight: 500; text-transform: uppercase; font-size: 15px; color: var(--muted); white-space: nowrap; }
+  .chip.tone { background: var(--tone); color: #fff; }
+</style>

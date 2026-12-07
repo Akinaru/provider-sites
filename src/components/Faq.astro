@@ -1,0 +1,33 @@
+---
+import type { QA } from '../lib/data';
+const { items, title = 'Questions & answers' } = Astro.props as { items: QA[]; title?: string };
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) };
+---
+{items.length > 0 && (
+  <section class="wrap faq">
+    <h2 class="h-lg rv">{title}</h2>
+    <div class="list">
+      {items.map((i, n) => (
+        <details class="rv" open={n === 0}>
+          <summary><h3>{i.q}</h3><span class="pm" aria-hidden="true" /></summary>
+          <p>{i.a}</p>
+        </details>
+      ))}
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </section>
+)}
+<style>
+  .faq { padding-top: clamp(80px, 10vw, 140px); display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; align-items: start; }
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  details { background: var(--paper); border-radius: 20px; padding: 6px 24px; }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 16px 0; }
+  summary::-webkit-details-marker { display: none; }
+  h3 { font-weight: 750; font-size: 19px; }
+  .pm { width: 34px; height: 34px; border-radius: 50%; background: var(--bg); position: relative; flex: none; }
+  .pm::before, .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2.4px; background: var(--ink); transform: translate(-50%, -50%); transition: transform .25s; }
+  .pm::after { transform: translate(-50%, -50%) rotate(90deg); }
+  details[open] .pm::after { transform: translate(-50%, -50%) rotate(0); }
+  details p { color: var(--muted); padding: 0 0 20px; max-width: 46em; }
+  @media (max-width: 900px) { .faq { grid-template-columns: 1fr; gap: 24px; } }
+</style>

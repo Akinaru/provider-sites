@@ -1,0 +1,13 @@
+---
+const { kicker, title, lead } = Astro.props;
+---
+<section class="wrap ph">
+  {kicker && <span class="chip on rv in">{kicker}</span>}
+  <h1 class="h-xl rv in">{title}</h1>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</section>
+<style>
+  .ph { text-align: center; padding: clamp(80px, 11vw, 150px) 0 clamp(40px, 6vw, 80px); display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .lead { max-width: 40em; }
+</style>

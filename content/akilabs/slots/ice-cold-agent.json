@@ -1,0 +1,91 @@
+{
+  "order": 2,
+  "name": "Ice Cold Agent",
+  "tagline": "Licensed to chill.",
+  "status": "live",
+  "color": "#1f7ae0",
+  "genre": "Cascading slot · spy adventure",
+  "summary": "A penguin secret agent tracks a billionaire walrus who wants to sell the ice floe. Luxury, gadgets and a vault full of gold on the Riviera.",
+  "about": [
+    "Ice Cold Agent is a 6×5 cascading slot where a penguin secret agent goes after a billionaire walrus who plans to sell the ice floe. From a seaside terrace to a gala, a yacht and a heliport, every spin is one more step of the investigation.",
+    "The game pays when 8 or more identical symbols land anywhere on the grid. Winning symbols leave, new ones fall in, and the cascade goes on as long as there is a win. Every winning cell keeps a sight, and that sight becomes a multiplier that climbs each time the cell wins again."
+  ],
+  "howToPlay": [
+    "Choose your bet and spin. Any group of 8 or more identical symbols, anywhere on the 6×5 board, pays. Wins are paid in tiers: 8–9, 10–11 and 12 or more symbols.",
+    "After a win, the winning symbols leave and the board refills from the top. Wins are counted again, so one spin can chain several cascades.",
+    "A win is multiplied by the biggest multiplier among its cells. Multipliers do not add up: the best one counts, then the cell climbs one step for the next win."
+  ],
+  "specs": {
+    "grid": "6×5",
+    "pays": "8+ anywhere",
+    "rtp": "96.20%",
+    "maxWin": "5,000×",
+    "modes": "7"
+  },
+  "tags": [
+    "Cascades",
+    "Multipliers",
+    "Hold & Win",
+    "Bonus buy"
+  ],
+  "features": [
+    {
+      "name": "Sights and multipliers",
+      "text": "Every winning cell keeps a sight. When it wins again, it becomes a multiplier and climbs one step after each win."
+    },
+    {
+      "name": "The laser",
+      "text": "On the first win of a spin, the agent’s watch can fire a laser that adds its number to every winning cell before the win is counted."
+    },
+    {
+      "name": "The virus",
+      "text": "The virus waits on the board. When no win is left, it contaminates a cross, a 3×3 square or the whole board, and the cascades start again."
+    },
+    {
+      "name": "Missions",
+      "text": "In the free-spins missions, sights and multipliers stay from one spin to the next, so they keep growing until the mission ends."
+    }
+  ],
+  "bonuses": [
+    {
+      "name": "Gala, Yacht and Heliport",
+      "text": "Three free-spins missions, each with its own scene. Sights and multipliers are kept for the whole mission."
+    },
+    {
+      "name": "The Vault",
+      "text": "A hold & win bonus: coins and cards land and stay on the board, every new one resets the respins."
+    },
+    {
+      "name": "Sealed envelope",
+      "text": "A mystery pick that starts one of the missions or the Vault at random."
+    },
+    {
+      "name": "Bonus Chance",
+      "text": "A switch in the BONUS menu that raises the bet for more chances to start a mission."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the RTP of Ice Cold Agent?",
+      "a": "Ice Cold Agent returns 96.20% to the player in every mode, including the bonus buys."
+    },
+    {
+      "q": "What is the maximum win?",
+      "a": "The maximum win is 5,000 times the bet."
+    },
+    {
+      "q": "How do wins work in Ice Cold Agent?",
+      "a": "8 or more identical symbols anywhere on the 6×5 grid pay. Winning symbols cascade away and new ones fall in, as long as there is a win."
+    },
+    {
+      "q": "Can I buy the bonus?",
+      "a": "Yes. The BONUS menu offers the three missions, the Vault and the Sealed envelope, where bonus buys are allowed."
+    },
+    {
+      "q": "Can I play on mobile?",
+      "a": "Yes. The game is built for phones, tablets and desktop, in portrait and landscape."
+    }
+  ],
+  "keyHasLogo": true,
+  "playUrl": ""
+}

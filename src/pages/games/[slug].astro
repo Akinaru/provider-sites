@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import GameCard from '../../components/GameCard.astro';
+import Faq from '../../components/Faq.astro';
+import WorkBanner from '../../components/WorkBanner.astro';
+import { provider, slots, asset, STATUS, SPEC_LABELS, siteUrl, type Slot } from '../../lib/data';
+export function getStaticPaths() {
+  return slots.map((slot, i) => ({ params: { slug: slot.slug }, props: { slot, next: slots[(i + 1) % slots.length] } }));
+}
+const { slot, next } = Astro.props as { slot: Slot; next: Slot };
+const k = asset(slot.slug, 'key.webp');
+const abs = (p: string) => new URL(p, Astro.site).href;
+const game = {
+  '@context': 'https://schema.org', '@type': 'VideoGame', name: slot.name, description: slot.summary,
+  url: abs(`/games/${slot.slug}/`), image: abs(k), genre: ['Slot', 'Casino game', slot.genre],
+  gamePlatform: ['Web browser', 'iOS', 'Android'], applicationCategory: 'Game', operatingSystem: 'Any',
+  author: { '@id': `${siteUrl(provider)}/#org` }, publisher: { '@id': `${siteUrl(provider)}/#org` },
+  contentRating: '18+', keywords: [...slot.tags, 'online slot', provider.name].join(', '),
+  ...(slot.video && { trailer: { '@type': 'VideoObject', name: `${slot.name} gameplay`, description: `${slot.name} gameplay by ${provider.name}: a real round with a bonus.`, contentUrl: abs(asset(slot.slug, slot.video)), thumbnailUrl: abs(slot.poster ? asset(slot.slug, slot.poster) : k), uploadDate: '2026-12-07' } }),
+};
+const desc = `${slot.name}, a ${slot.specs.grid} ${slot.genre.toLowerCase()} by ${provider.name}. ${slot.summary} RTP ${slot.specs.rtp}, max win ${slot.specs.maxWin}.`;
+---
+<Base title={`${slot.name}: ${slot.tagline}`} description={desc} image={k} ogType="video.other" jsonld={[game]} crumbs={[{ name: 'Games', path: '/games/' }, { name: slot.name, path: `/games/${slot.slug}/` }]}>
+  <div class="page" style={`--tone:${slot.color}`}>
+    <section class="hero" data-hero>
+      <img class="key" src={k} alt={`${slot.name} key art`} />
+      {!slot.keyHasLogo && slot.hasLogo && <img class="logo" src={asset(slot.slug, 'logo.webp')} alt={`${slot.name} logo`} />}
+      <a class="back" href="/games/"><Icon name="back" size={16} /> All games</a>
+    </section>
+    <header class="bar">
+      <div class="t">
+        <h1>{slot.name}</h1>
+        <span class="chip tone">{STATUS[slot.status]}</span>
+      </div>
+      <p class="tl">{slot.tagline}</p>
+      <div class="acts">
+        {slot.video && <a class="btn ghost" href="#gameplay"><Icon name="play" size={14} /> Watch gameplay</a>}
+        {slot.playUrl
+          ? <a class="btn tonebtn" href={slot.playUrl} target="_blank" rel="noopener">Play now <Icon name="ext" size={15} /></a>
+          : slot.status === 'live'
+            ? <span class="btn tonebtn static">Available on {provider.platform}</span>
+            : <span class="btn ghost" aria-disabled="true">Coming soon</span>}
+      </div>
+    </header>
+  </div>
+
+  <section class="wrap story" style={`--tone:${slot.color}`}>
+    <div class="txt rv">
+      <p class="sum">{slot.summary}</p>
+      {slot.about.map((p) => <p>{p}</p>)}
+      <div class="chips">{slot.tags.map((t, i) => <span class:list={['chip', i === 0 && 'tone']}>{t}</span>)}</div>
+    </div>
+    <aside class="specs rv" aria-label="Game specifications">
+      <h2>Key facts</h2>
+      <dl>
+        {Object.entries(slot.specs).map(([key, v]) => <div><dt>{SPEC_LABELS[key] ?? key}</dt><dd class:list={[v === 'TBA' && 'tba']}>{v}</dd></div>)}
+        <div><dt>Studio</dt><dd class="sm">{provider.name}</dd></div>
+        <div><dt>Devices</dt><dd class="sm">Mobile · Desktop</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  {slot.video && (
+    <section class="wrap vid" id="gameplay" style={`--tone:${slot.color}`}>
+      <h2 class="h-lg rv">Gameplay</h2>
+      <p class="lead rv">A real {slot.name} round, recorded in the game: base spins, the bonus and the final win.</p>
+      <div class="player rv">
+        <video src={asset(slot.slug, slot.video)} poster={slot.poster ? asset(slot.slug, slot.poster) : k} controls muted playsinline preload="none" aria-label={`${slot.name} gameplay video`} />
+      </div>
+    </section>
+  )}
+
+  {slot.howToPlay.length > 0 && (
+    <section class="wrap how" style={`--tone:${slot.color}`}>
+      <h2 class="h-lg rv">How to play {slot.name}</h2>
+      <ol>{slot.howToPlay.map((p, i) => <li class="rv"><span class="n">{String(i + 1).padStart(2, '0')}</span><p>{p}</p></li>)}</ol>
+    </section>
+  )}
+
+  {slot.features.length > 0 && (
+    <section class="wrap feats" style={`--tone:${slot.color}`}>
+      <h2 class="h-lg rv">Features</h2>
+      <div class="fgrid">
+        {slot.features.map((f, i) => <article class="rv"><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{f.name}</h3><p>{f.text}</p></article>)}
+      </div>
+    </section>
+  )}
+
+  {slot.bonuses.length > 0 && (
+    <section class="wrap bons" style={`--tone:${slot.color}`}>
+      <h2 class="h-lg rv">Bonus games</h2>
+      <div class="blist">{slot.bonuses.map((b) => <div class="rv"><h3>{b.name}</h3><p>{b.text}</p></div>)}</div>
+    </section>
+  )}
+
+  {slot.gallery.length > 0 && (
+    <section class="wrap gal">
+      <h2 class="h-lg rv">The world of {slot.name}</h2>
+      <div class="ggrid">{slot.gallery.map((g, i) => <img class="rv" src={asset(slot.slug, g)} alt={`${slot.name} scene ${i + 1}`} loading="lazy" />)}</div>
+    </section>
+  )}
+
+  <Faq items={slot.faq} title={`${slot.name} FAQ`} />
+  <WorkBanner />
+
+  {slots.length > 1 && (
+    <section class="wrap nextg">
+      <p class="lab rv">Next game</p>
+      <div class="one"><GameCard slot={next} /></div>
+    </section>
+  )}
+</Base>
+<style>
+  .hero { position: relative; height: max(480px, calc(100svh - 170px)); border-radius: var(--r); overflow: hidden; background: var(--tone); }
+  .key { width: 100%; height: 100%; object-fit: cover; animation: zoom 1.6s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes zoom { from { transform: scale(1.1); opacity: .3; } }
+  .logo { position: absolute; left: 0; right: 0; bottom: 8%; margin: auto; width: min(46%, 620px); filter: drop-shadow(0 10px 30px rgba(0,0,0,.4)); animation: rise 1.1s cubic-bezier(.2,.8,.2,1) both .3s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.92); } }
+  .back { position: absolute; left: 18px; top: 18px; display: flex; gap: 8px; align-items: center; padding: 12px 18px; border-radius: 999px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); font-weight: 800; font-size: 14px; }
+  .bar { margin-top: 14px; background: var(--paper); border-radius: var(--r); padding: 14px 14px 14px 28px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .t { display: flex; align-items: center; gap: 14px; }
+  h1 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.4vw, 34px); line-height: 1; }
+  .tl { color: var(--muted); font-weight: 650; }
+  .acts { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip.tone { background: var(--tone); color: #fff; }
+  .tonebtn { background: var(--tone); }
+  .static { cursor: default; }
+  .static:hover { transform: none; }
+
+  .story { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(40px, 6vw, 100px); padding: clamp(80px, 10vw, 140px) 0 0; align-items: start; }
+  .txt { display: flex; flex-direction: column; gap: 22px; }
+  .sum { font-weight: 750; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.15; letter-spacing: -.01em; }
+  .txt > p:not(.sum) { font-size: 19px; color: var(--muted); }
+  .specs { background: var(--paper); border-radius: var(--r); padding: 22px; position: sticky; top: 20px; }
+  .specs h2 { font-family: var(--display); font-weight: 400; font-size: 16px; color: var(--muted); margin: 4px 4px 14px; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  dl div { background: var(--bg); border-radius: var(--r-sm); padding: 16px 18px; }
+  dt { font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  dd { font-family: var(--display); font-size: 24px; }
+  dd.sm { font-size: 16px; padding-top: 6px; }
+  dd.tba { color: #b6b2c6; }
+  @media (max-width: 900px) { .story { grid-template-columns: 1fr; } .specs { position: static; } }
+
+  .vid, .how, .feats, .bons, .gal { padding-top: clamp(70px, 9vw, 120px); }
+  .vid .lead { margin: 12px 0 28px; }
+  .player { border-radius: var(--r); overflow: hidden; background: #000; box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--tone) 60%, transparent); }
+  .player video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+  .how ol { list-style: none; margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .how li { background: var(--paper); border-radius: var(--r); padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+  .how p { color: var(--muted); font-size: 17px; }
+  .n { font-family: var(--display); color: var(--tone); font-size: 15px; }
+  .fgrid { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .fgrid article { background: var(--paper); border-radius: var(--r); padding: 26px; min-height: 230px; display: flex; flex-direction: column; gap: 10px; transition: transform .3s; }
+  .fgrid article:hover { transform: translateY(-4px); }
+  h3 { font-weight: 800; font-size: 22px; text-transform: uppercase; }
+  .fgrid h3 { margin-top: auto; }
+  .fgrid p, .blist p { color: var(--muted); }
+  .blist { margin-top: 36px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .blist div { border-radius: var(--r); padding: 26px 28px; background: var(--paper); border-left: 6px solid var(--tone); display: flex; flex-direction: column; gap: 8px; }
+  @media (max-width: 760px) { .blist { grid-template-columns: 1fr; } }
+  .ggrid { margin-top: 36px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .ggrid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r); }
+  .ggrid img:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+  @media (max-width: 700px) { .ggrid { grid-template-columns: 1fr; } }
+  .nextg { padding: clamp(80px, 10vw, 140px) 0 100px; }
+  .lab { font-family: var(--display); color: var(--muted); margin-bottom: 18px; }
+  .one { max-width: 560px; }
+  @media (max-width: 640px) { .hero { height: auto; aspect-ratio: 4 / 3; } .logo { width: 70%; } .bar { padding: 18px; gap: 14px; } .acts { margin-left: 0; } .back { top: 12px; left: 12px; } }
+</style>

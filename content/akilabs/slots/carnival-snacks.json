@@ -1,0 +1,91 @@
+{
+  "order": 1,
+  "name": "Carnival Snacks",
+  "tagline": "Pop, chain, repeat.",
+  "status": "live",
+  "color": "#e2382f",
+  "genre": "Cascading slot · funfair",
+  "summary": "The funfair snack stand is open all night, guarded by a cheerful dog with a flashlight. Corn kernels pop, cascades chain and the multipliers climb.",
+  "about": [
+    "Carnival Snacks opens the snack stand of a night-time funfair: popcorn, candy floss, hot dogs and candy apples, under the eye of a guard dog with a flashlight, and a raccoon who never stays far from the popcorn.",
+    "It is a 6×5 cascading slot where 8 or more identical symbols anywhere pay. Corn kernels pop into popcorn and clear whole zones of the board, while marked cells build up multipliers win after win."
+  ],
+  "howToPlay": [
+    "Choose your bet and spin. Any group of 8 or more identical symbols anywhere on the 6×5 board pays.",
+    "Winning symbols leave and new ones fall in. Each winning cell stays marked, and when it wins again it becomes a multiplier that climbs one step per win.",
+    "Corn kernels wait on the board. When no win is left, they all pop at once: one kernel hits a cross, a handful hits a 3×3 square, the overflowing machine hits the whole board. Then the cascades start again."
+  ],
+  "specs": {
+    "grid": "6×5",
+    "pays": "8+ anywhere",
+    "rtp": "96.20%",
+    "maxWin": "5,000×",
+    "modes": "7"
+  },
+  "tags": [
+    "Chain pop",
+    "Multipliers",
+    "Hold & Win",
+    "Bonus buy"
+  ],
+  "features": [
+    {
+      "name": "Chain pop",
+      "text": "Winning cells stay marked and turn into multipliers that climb with every new win on them."
+    },
+    {
+      "name": "The flashlight",
+      "text": "On the first win of a spin, the guard can switch on his flashlight and add its number to every winning cell."
+    },
+    {
+      "name": "Corn kernels",
+      "text": "When the wins stop, every kernel pops into popcorn and clears a cross, a 3×3 square or the whole board."
+    },
+    {
+      "name": "Free spins",
+      "text": "During free spins, marked cells and multipliers stay from one spin to the next."
+    }
+  ],
+  "bonuses": [
+    {
+      "name": "Kitchen, Caravan and Cold room",
+      "text": "Three free-spins rooms behind the stand, each with its own scene."
+    },
+    {
+      "name": "The Till",
+      "text": "A hold & win bonus with gold coins and golden tickets: a golden ticket doubles every coin on the board."
+    },
+    {
+      "name": "Surprise bag",
+      "text": "A mystery pick that starts one of the bonuses at random."
+    },
+    {
+      "name": "Extra patrol",
+      "text": "A switch in the BONUS menu that raises the bet for more chances to reach the free spins."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the RTP of Carnival Snacks?",
+      "a": "Carnival Snacks returns 96.20% to the player in every mode."
+    },
+    {
+      "q": "What is the maximum win?",
+      "a": "The maximum win is 5,000 times the bet."
+    },
+    {
+      "q": "What do the corn kernels do?",
+      "a": "When no win is left, every kernel pops at once and clears a cross, a 3×3 square or the whole board, which starts new cascades."
+    },
+    {
+      "q": "Can I buy the bonus?",
+      "a": "Yes. The BONUS menu offers the three free-spins rooms, the Till and the Surprise bag, where bonus buys are allowed."
+    },
+    {
+      "q": "Can I play on mobile?",
+      "a": "Yes. The game is built for phones, tablets and desktop."
+    }
+  ],
+  "keyHasLogo": false,
+  "playUrl": ""
+}

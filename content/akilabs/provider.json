@@ -1,0 +1,52 @@
+{
+  "name": "Aki Labs",
+  "domain": "akilabs.akinaru.fr",
+  "order": 1,
+  "tagline": "Slots with a story",
+  "description": "Aki Labs is an independent slot game studio. We design, draw, animate and publish original online slots for Stake Engine: Carnival Snacks, Ice Cold Agent, Grumpy Mole and more.",
+  "keywords": [
+    "slot game studio",
+    "online slots",
+    "slot provider",
+    "Stake Engine slots",
+    "original slot games",
+    "slot development"
+  ],
+  "intro": [
+    "We build",
+    "slots",
+    "with a",
+    "story.",
+    "Characters first, crafted art, clean maths."
+  ],
+  "about": "Aki Labs is an independent slot studio. Every game starts with a character and a world, then gets its own maths, its own art and its own bonus games. No reskinned templates, no quick AI output: each slot is drawn, animated and tested until it feels hand-made.",
+  "story": [
+    "Aki Labs was born from a simple idea: a slot should be remembered for its characters, not only for its paytable. A grumpy mole guarding his mine, a penguin spy on the Riviera, a funfair guard dog with a flashlight: each of our games starts as a little story, and everything else is built to serve it.",
+    "We are a small, independent team that handles the whole chain in-house: game design, mathematics, illustration, animation, sound, front-end development and certification. That is what lets us keep one clear art direction from the first sketch to the last win animation.",
+    "Our slots run on Stake Engine. They are made for phones first, play smoothly on desktop, and every mode returns 96.20% to the player. Each game is tested on hundreds of millions of simulated rounds before it reaches a casino."
+  ],
+  "values": [
+    {
+      "name": "Characters first",
+      "text": "Every slot has a hero, a world and a reason to spin. The mechanics come from the story, not the other way round."
+    },
+    {
+      "name": "Hand-made finish",
+      "text": "Every symbol, scene and animation is reviewed in the real game, on a real phone, until it is pixel perfect."
+    },
+    {
+      "name": "Honest maths",
+      "text": "Clear rules, 96.20% RTP in every mode, and simulations on hundreds of millions of rounds before release."
+    },
+    {
+      "name": "Made for phones",
+      "text": "Portrait and landscape layouts, light loading and smooth animations on any device."
+    }
+  ],
+  "color": "#6c2bd9",
+  "colorInk": "#ffffff",
+  "mark": "studio/mark.svg",
+  "platform": "Stake Engine",
+  "email": "",
+  "socials": []
+}

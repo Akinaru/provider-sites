@@ -1,0 +1,15 @@
+---
+const { name, size = 18 } = Astro.props;
+const P: Record<string, string> = {
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  flask: 'M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3',
+  play: 'M7 4l13 8-13 8z',
+  back: 'M19 12H5M11 6l-6 6 6 6',
+  spark: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6',
+  mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
+  ext: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
+};
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class:list={[name === 'arrow' && 'arrow']}><path d={P[name]} /></svg>

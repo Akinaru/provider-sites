@@ -1,0 +1,52 @@
+{
+  "name": "Ouja Games",
+  "domain": "ouja.akinaru.fr",
+  "order": 2,
+  "tagline": "A new crown every week",
+  "description": "Ouja Games is an independent slot game studio releasing bold, original online slots for Stake Engine, with a new game every week.",
+  "keywords": [
+    "slot game studio",
+    "online slots",
+    "slot provider",
+    "Stake Engine slots",
+    "new slots every week",
+    "slot development"
+  ],
+  "intro": [
+    "Every",
+    "week,",
+    "a new",
+    "crown.",
+    "Bold slots, fast releases, the same hand-made finish."
+  ],
+  "about": "Ouja Games is an independent slot studio with one promise: a new game every week. Every slot gets its own world, its own maths and its own bonus games, drawn, animated and tested until it feels hand-made.",
+  "story": [
+    "Ouja Games was born from a simple observation: players love new games. So we built a studio around one promise, a new slot every week, without giving up on quality.",
+    "We are a small, independent team that handles the whole chain in-house: game design, mathematics, illustration, animation, sound and front-end development. A shared production pipeline lets us move fast and keep every game polished.",
+    "Our slots run on Stake Engine. They are made for phones first, play smoothly on desktop, and every mode returns 96.20% to the player. Each game is tested on hundreds of millions of simulated rounds before it reaches a casino."
+  ],
+  "values": [
+    {
+      "name": "A new game every week",
+      "text": "A steady release rhythm, so there is always something new to play."
+    },
+    {
+      "name": "Bold worlds",
+      "text": "Bright, readable art and big characters that you recognise at a glance."
+    },
+    {
+      "name": "Honest maths",
+      "text": "Clear rules, 96.20% RTP in every mode, and simulations on hundreds of millions of rounds."
+    },
+    {
+      "name": "Made for phones",
+      "text": "Portrait and landscape layouts, light loading and smooth animations on any device."
+    }
+  ],
+  "color": "#e4572e",
+  "colorInk": "#ffffff",
+  "mark": "studio/mark.svg",
+  "platform": "Stake Engine",
+  "email": "",
+  "socials": []
+}

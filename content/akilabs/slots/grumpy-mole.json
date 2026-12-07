@@ -1,0 +1,79 @@
+{
+  "order": 3,
+  "name": "Grumpy Mole",
+  "tagline": "Dig deep. Light up the reels.",
+  "status": "live",
+  "color": "#8a3fe0",
+  "genre": "Line slot · mining adventure",
+  "summary": "A grumpy miner mole, a crystal mine and a cart full of gold nuggets. He did not ask for company, but the mine is full of wild reels.",
+  "about": [
+    "Grumpy Mole takes you down a crystal mine with the grumpiest miner underground. Rails, lanterns, dynamite and gold nuggets everywhere: the mole is not happy to see you, but the reels are generous.",
+    "It is a 5×5 slot with 20 fixed lines. Miner helmets turn whole reels WILD, and the crystal portholes above the reels add up into line multipliers that can go past ×100."
+  ],
+  "howToPlay": [
+    "Choose your bet and spin. Wins pay from left to right on 20 fixed lines. Only the highest win per line counts, and wins on different lines are added together.",
+    "A miner helmet can land on a reel. When its lamp lights up, the whole reel turns WILD; when the helmet breaks, nothing happens.",
+    "Each reel has a crystal porthole. A porthole only counts when its reel is WILD: a winning line is multiplied by the sum of the portholes of the WILD reels it crosses."
+  ],
+  "specs": {
+    "grid": "5×5",
+    "pays": "20 lines",
+    "rtp": "96.20%",
+    "maxWin": "5,000×",
+    "modes": "5"
+  },
+  "tags": [
+    "20 lines",
+    "Wild reels",
+    "Multipliers",
+    "Bonus buy"
+  ],
+  "features": [
+    {
+      "name": "Helmet WILD reels",
+      "text": "A miner helmet lights up and turns its whole reel WILD."
+    },
+    {
+      "name": "Crystal portholes",
+      "text": "Portholes on WILD reels add up into a line multiplier, which can go above ×100."
+    },
+    {
+      "name": "Free spins",
+      "text": "Barrels start the free spins, where WILD reels and portholes come more often."
+    }
+  ],
+  "bonuses": [
+    {
+      "name": "Fuse, Barrel and Big Bang",
+      "text": "Three bonus buys, from the gentle fuse to the Big Bang, each starting the free spins with a stronger setup."
+    },
+    {
+      "name": "Mystery",
+      "text": "One of the three bonuses at random, for a single price."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the RTP of Grumpy Mole?",
+      "a": "Grumpy Mole returns 96.20% to the player in every mode."
+    },
+    {
+      "q": "What is the maximum win?",
+      "a": "The maximum win is 5,000 times the bet."
+    },
+    {
+      "q": "How many paylines does Grumpy Mole have?",
+      "a": "20 fixed lines on a 5×5 grid. Wins pay from left to right."
+    },
+    {
+      "q": "How do the multipliers work?",
+      "a": "Each reel has a crystal porthole. When a reel turns WILD, its porthole multiplies the winning lines that cross it, and portholes add up."
+    },
+    {
+      "q": "Can I play on mobile?",
+      "a": "Yes. The game is built for phones, tablets and desktop."
+    }
+  ],
+  "keyHasLogo": true,
+  "playUrl": ""
+}

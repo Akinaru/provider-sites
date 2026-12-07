@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { provider } from '../../lib/data';
+const reasons = [
+  { name: 'Build a slot', text: 'A custom game for your casino, brand or licence.', href: '/work-with-us/' },
+  { name: 'Distribute our games', text: `Add ${provider.name} slots to your ${provider.platform} casino.` },
+  { name: 'Press and partners', text: 'Interviews, assets, partnerships and everything else.' },
+];
+const page = { '@context': 'https://schema.org', '@type': 'ContactPage', name: `Contact ${provider.name}`, url: new URL('/contact/', Astro.site).href };
+---
+<Base title="Contact" description={`Contact ${provider.name}: build a custom slot, distribute our games or talk to the team. We answer within two working days.`} crumbs={[{ name: 'Contact', path: '/contact/' }]} jsonld={[page]} navAlwaysOn>
+  <PageHead kicker="Contact" title="Say hello" lead="A project, a question or a partnership? Send us a message, a real person from the team answers within two working days." />
+  <section class="wrap ct">
+    <div class="side">
+      {reasons.map((r) => r.href
+        ? <a class="r rv in" href={r.href}><h2>{r.name} →</h2><p>{r.text}</p></a>
+        : <div class="r rv in"><h2>{r.name}</h2><p>{r.text}</p></div>)}
+      {provider.email && <a class="r mail" href={`mailto:${provider.email}`}><h2>Email</h2><p>{provider.email}</p></a>}
+    </div>
+    <ContactForm topic="project" />
+  </section>
+  <div style="height:120px" />
+</Base>
+<style>
+  .ct { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; align-items: start; }
+  .side { display: flex; flex-direction: column; gap: 12px; }
+  .r { background: var(--paper); border-radius: var(--r); padding: 24px 26px; display: flex; flex-direction: column; gap: 6px; transition: transform .25s; }
+  a.r:hover { transform: translateY(-3px); }
+  .r h2 { font-weight: 800; font-size: 20px; text-transform: uppercase; }
+  .r p { color: var(--muted); }
+  @media (max-width: 900px) { .ct { grid-template-columns: 1fr; } }
+</style>
