@@ -5,6 +5,7 @@ const { alwaysOn = false } = Astro.props;
 ---
 <nav class:list={['float', alwaysOn && 'show']} aria-label="Main">
   <div class="group">
+    <a href="/" class:list={['item', path === '/' && 'cur']}><Icon name="home" /> <span>Home</span></a>
     <a href="/studio/" class:list={['item', path.startsWith('/studio') && 'cur']}><Icon name="flask" /> <span>Studio</span></a>
     <a href="/games/" class:list={['item', path.startsWith('/games') && 'cur']}><Icon name="grid" /> <span>Games</span></a>
     <a href="/work-with-us/" class:list={['item', path.startsWith('/work-with-us') && 'cur']}><Icon name="spark" /> <span>Work with us</span></a>
