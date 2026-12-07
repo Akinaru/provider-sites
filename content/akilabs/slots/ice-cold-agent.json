@@ -31,37 +31,55 @@
   "features": [
     {
       "name": "Sights and multipliers",
-      "text": "Every winning cell keeps a sight. When it wins again, it becomes a multiplier and climbs one step after each win."
+      "text": "Every winning cell keeps a sight. When it wins again, it becomes a multiplier and climbs one step after each win.",
+      "img": "bonus/coin.webp"
     },
     {
       "name": "The laser",
-      "text": "On the first win of a spin, the agent’s watch can fire a laser that adds its number to every winning cell before the win is counted."
+      "text": "On the first win of a spin, the agent’s watch can fire a laser that adds its number to every winning cell before the win is counted.",
+      "img": "bonus/lamp-on.webp"
     },
     {
       "name": "The virus",
-      "text": "The virus waits on the board. When no win is left, it contaminates a cross, a 3×3 square or the whole board, and the cascades start again."
+      "text": "The virus waits on the board. When no win is left, it contaminates a cross, a 3×3 square or the whole board, and the cascades start again.",
+      "img": "sym/virus.webp"
     },
     {
       "name": "Missions",
-      "text": "In the free-spins missions, sights and multipliers stay from one spin to the next, so they keep growing until the mission ends."
+      "text": "In the free-spins missions, sights and multipliers stay from one spin to the next, so they keep growing until the mission ends.",
+      "img": "sym/folder.webp"
     }
   ],
   "bonuses": [
     {
       "name": "Gala, Yacht and Heliport",
-      "text": "Three free-spins missions, each with its own scene. Sights and multipliers are kept for the whole mission."
+      "text": "Three free-spins missions, each with its own scene. Sights and multipliers are kept for the whole mission.",
+      "img": [
+        "bonus/card-gala.webp",
+        "bonus/card-yacht.webp",
+        "bonus/card-heliport.webp"
+      ]
     },
     {
       "name": "The Vault",
-      "text": "A hold & win bonus: coins and cards land and stay on the board, every new one resets the respins."
+      "text": "A hold & win bonus: coins and cards land and stay on the board, every new one resets the respins.",
+      "img": [
+        "bonus/card-vault.webp"
+      ]
     },
     {
       "name": "Sealed envelope",
-      "text": "A mystery pick that starts one of the missions or the Vault at random."
+      "text": "A mystery pick that starts one of the missions or the Vault at random.",
+      "img": [
+        "bonus/envelope-closed.webp"
+      ]
     },
     {
       "name": "Bonus Chance",
-      "text": "A switch in the BONUS menu that raises the bet for more chances to start a mission."
+      "text": "A switch in the BONUS menu that raises the bet for more chances to start a mission.",
+      "img": [
+        "bonus/card.webp"
+      ]
     }
   ],
   "faq": [
@@ -87,5 +105,121 @@
     }
   ],
   "keyHasLogo": true,
-  "playUrl": ""
+  "playUrl": "",
+  "symbols": {
+    "tiers": [
+      "8–9",
+      "10–11",
+      "12+"
+    ],
+    "note": "Pays for 8 or more identical symbols anywhere on the board, shown as a multiple of the total bet.",
+    "pays": [
+      {
+        "img": "sym/usb.webp",
+        "name": "USB key",
+        "values": [
+          "×25",
+          "×100",
+          "×600"
+        ]
+      },
+      {
+        "img": "sym/headset.webp",
+        "name": "Headset",
+        "values": [
+          "×6",
+          "×40",
+          "×300"
+        ]
+      },
+      {
+        "img": "sym/camera.webp",
+        "name": "Camera",
+        "values": [
+          "×5",
+          "×20",
+          "×200"
+        ]
+      },
+      {
+        "img": "sym/fingerprint.webp",
+        "name": "Fingerprint",
+        "values": [
+          "×4",
+          "×8",
+          "×150"
+        ]
+      },
+      {
+        "img": "sym/chip.webp",
+        "name": "Chip",
+        "values": [
+          "×2.5",
+          "×6",
+          "×125"
+        ]
+      },
+      {
+        "img": "sym/tab1.webp",
+        "name": "Padlock",
+        "values": [
+          "×2",
+          "×5",
+          "×100"
+        ]
+      },
+      {
+        "img": "sym/tab2.webp",
+        "name": "Dial",
+        "values": [
+          "×1.2",
+          "×4",
+          "×60"
+        ]
+      },
+      {
+        "img": "sym/tab3.webp",
+        "name": "Keypad",
+        "values": [
+          "×1",
+          "×3.5",
+          "×50"
+        ]
+      },
+      {
+        "img": "sym/tab4.webp",
+        "name": "Card",
+        "values": [
+          "×0.8",
+          "×3",
+          "×40"
+        ]
+      },
+      {
+        "img": "sym/tab5.webp",
+        "name": "Target",
+        "values": [
+          "×0.5",
+          "×2",
+          "×25"
+        ]
+      }
+    ],
+    "special": [
+      {
+        "img": [
+          "sym/folder.webp"
+        ],
+        "name": "TOP SECRET folder",
+        "text": "3, 4 or 5 folders on the board start a mission: the Gala, the Yacht or the Heliport."
+      },
+      {
+        "img": [
+          "sym/virus.webp"
+        ],
+        "name": "Virus",
+        "text": "When the wins stop the virus spreads and wipes a cross, a 3×3 square or the whole board, then the cascades start again."
+      }
+    ]
+  }
 }

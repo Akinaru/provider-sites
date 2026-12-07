@@ -31,25 +31,36 @@
   "features": [
     {
       "name": "Helmet WILD reels",
-      "text": "A miner helmet lights up and turns its whole reel WILD."
+      "text": "A miner helmet lights up and turns its whole reel WILD.",
+      "img": "sym/dynamite.webp"
     },
     {
       "name": "Crystal portholes",
-      "text": "Portholes on WILD reels add up into a line multiplier, which can go above ×100."
+      "text": "Portholes on WILD reels add up into a line multiplier, which can go above ×100.",
+      "img": "sym/porthole.webp"
     },
     {
       "name": "Free spins",
-      "text": "Barrels start the free spins, where WILD reels and portholes come more often."
+      "text": "Barrels start the free spins, where WILD reels and portholes come more often.",
+      "img": "sym/scatter_barrel_fs.webp"
     }
   ],
   "bonuses": [
     {
       "name": "Fuse, Barrel and Big Bang",
-      "text": "Three bonus buys, from the gentle fuse to the Big Bang, each starting the free spins with a stronger setup."
+      "text": "Three bonus buys, from the gentle fuse to the Big Bang, each starting the free spins with a stronger setup.",
+      "img": [
+        "bonus/banner-meche.webp",
+        "bonus/banner-baril.webp",
+        "bonus/banner-bigbang.webp"
+      ]
     },
     {
       "name": "Mystery",
-      "text": "One of the three bonuses at random, for a single price."
+      "text": "One of the three bonuses at random, for a single price.",
+      "img": [
+        "bonus/banner-mystery.webp"
+      ]
     }
   ],
   "faq": [
@@ -75,5 +86,128 @@
     }
   ],
   "keyHasLogo": true,
-  "playUrl": ""
+  "playUrl": "",
+  "symbols": {
+    "tiers": [
+      "3",
+      "4",
+      "5"
+    ],
+    "note": "Pays for 3, 4 or 5 identical symbols on one of the 20 lines, from the left reel, shown as a multiple of the total bet.",
+    "pays": [
+      {
+        "img": "sym/h1_diamond.webp",
+        "name": "Bat",
+        "values": [
+          "×1.4",
+          "×3.5",
+          "×10"
+        ]
+      },
+      {
+        "img": "sym/h2_ruby.webp",
+        "name": "Dino skull",
+        "values": [
+          "×0.9",
+          "×2.2",
+          "×5"
+        ]
+      },
+      {
+        "img": "sym/h3_emerald.webp",
+        "name": "Miner skull",
+        "values": [
+          "×0.7",
+          "×1.6",
+          "×3.5"
+        ]
+      },
+      {
+        "img": "sym/h4_sapphire.webp",
+        "name": "Amber",
+        "values": [
+          "×0.6",
+          "×1.3",
+          "×2.8"
+        ]
+      },
+      {
+        "img": "sym/l1_a.webp",
+        "name": "A",
+        "values": [
+          "×0.4",
+          "×0.8",
+          "×2"
+        ]
+      },
+      {
+        "img": "sym/l2_k.webp",
+        "name": "K",
+        "values": [
+          "×0.4",
+          "×0.8",
+          "×2"
+        ]
+      },
+      {
+        "img": "sym/l3_q.webp",
+        "name": "Q",
+        "values": [
+          "×0.4",
+          "×0.7",
+          "×1.5"
+        ]
+      },
+      {
+        "img": "sym/l4_j.webp",
+        "name": "J",
+        "values": [
+          "×0.4",
+          "×0.6",
+          "×1.2"
+        ]
+      },
+      {
+        "img": "sym/l5_10.webp",
+        "name": "10",
+        "values": [
+          "×0.4",
+          "×0.6",
+          "×1.2"
+        ]
+      }
+    ],
+    "special": [
+      {
+        "img": [
+          "sym/dynamite.webp"
+        ],
+        "name": "Miner helmet",
+        "text": "Its lamp lights up: either the whole reel turns WILD, or the helmet breaks and nothing happens."
+      },
+      {
+        "img": [
+          "sym/wild-column.webp"
+        ],
+        "name": "WILD reel",
+        "text": "The grumpy mole fills the reel and replaces every symbol except crystals and barrels. 5 WILDs pay like 5 bats."
+      },
+      {
+        "img": [
+          "sym/crystal_x2.webp",
+          "sym/crystal_x5.webp",
+          "sym/crystal_x25.webp"
+        ],
+        "name": "Crystals",
+        "text": "Blue: ×2, ×3 · Purple: ×5, ×10 · Pink: ×25, ×50, ×100. Portholes on WILD reels add them into a line multiplier."
+      },
+      {
+        "img": [
+          "sym/scatter_barrel_fs.webp"
+        ],
+        "name": "FS barrel",
+        "text": "3 barrels light the Fuse, 4 the Barrel, 5 the Big Bang: three free-spin bonuses, each stronger than the last."
+      }
+    ]
+  }
 }

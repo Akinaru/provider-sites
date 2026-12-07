@@ -31,37 +31,55 @@
   "features": [
     {
       "name": "Chain twist",
-      "text": "Winning cells stay marked and turn into multipliers that climb with every new win on them."
+      "text": "Winning cells stay marked and turn into multipliers that climb with every new win on them.",
+      "img": "sym/popcorn.webp"
     },
     {
       "name": "The shaker",
-      "text": "On the first win of a spin, Leilani can shake her shaker and add its number to every winning cell."
+      "text": "On the first win of a spin, Leilani can shake her shaker and add its number to every winning cell.",
+      "img": "sym/kernel3.webp"
     },
     {
       "name": "Tropical bursts",
-      "text": "When the wins stop, every burst explodes and clears a cross, a 3×3 square or the whole board."
+      "text": "When the wins stop, every burst explodes and clears a cross, a 3×3 square or the whole board.",
+      "img": "sym/kernel1.webp"
     },
     {
       "name": "Free spins",
-      "text": "During free spins, marked cells and multipliers stay from one spin to the next."
+      "text": "During free spins, marked cells and multipliers stay from one spin to the next.",
+      "img": "sym/key.webp"
     }
   ],
   "bonuses": [
     {
       "name": "Mai Tai, Piña Colada and Zombie",
-      "text": "Three cocktails, three free-spins bonuses, from the night terrace to the bar."
+      "text": "Three cocktails, three free-spins bonuses, from the night terrace to the bar.",
+      "img": [
+        "bonus/card-gala.webp",
+        "bonus/card-yacht.webp",
+        "bonus/card-heliport.webp"
+      ]
     },
     {
       "name": "The Grand Shaker",
-      "text": "A hold & win bonus on the sunset terrace where every piece that lands stays in place."
+      "text": "A hold & win bonus on the sunset terrace where every piece that lands stays in place.",
+      "img": [
+        "bonus/card-vault.webp"
+      ]
     },
     {
       "name": "Offering to the Tiki",
-      "text": "A mystery pick that starts one of the bonuses at random."
+      "text": "A mystery pick that starts one of the bonuses at random.",
+      "img": [
+        "bonus/card-envelope.webp"
+      ]
     },
     {
       "name": "Happy Hour",
-      "text": "A switch in the BONUS menu that raises the bet for more chances to reach the free spins."
+      "text": "A switch in the BONUS menu that raises the bet for more chances to reach the free spins.",
+      "img": [
+        "bonus/card-chance.webp"
+      ]
     }
   ],
   "faq": [
@@ -83,5 +101,123 @@
     }
   ],
   "keyHasLogo": false,
-  "playUrl": ""
+  "playUrl": "",
+  "symbols": {
+    "tiers": [
+      "8–9",
+      "10–11",
+      "12+"
+    ],
+    "note": "Pays for 8 or more identical symbols anywhere on the board, shown as a multiple of the total bet.",
+    "pays": [
+      {
+        "img": "sym/hotdog.webp",
+        "name": "Red tiki mug",
+        "values": [
+          "×25",
+          "×100",
+          "×600"
+        ]
+      },
+      {
+        "img": "sym/cotton.webp",
+        "name": "Pineapple cocktail",
+        "values": [
+          "×6",
+          "×40",
+          "×300"
+        ]
+      },
+      {
+        "img": "sym/apple.webp",
+        "name": "Coconut cocktail",
+        "values": [
+          "×5",
+          "×20",
+          "×200"
+        ]
+      },
+      {
+        "img": "sym/popcorn.webp",
+        "name": "Blue tiki mug",
+        "values": [
+          "×4",
+          "×8",
+          "×150"
+        ]
+      },
+      {
+        "img": "sym/soda.webp",
+        "name": "Cosmo",
+        "values": [
+          "×2.5",
+          "×6",
+          "×125"
+        ]
+      },
+      {
+        "img": "sym/berlingot.webp",
+        "name": "Lime",
+        "values": [
+          "×2",
+          "×5",
+          "×100"
+        ]
+      },
+      {
+        "img": "sym/lemon.webp",
+        "name": "Orange",
+        "values": [
+          "×1.2",
+          "×4",
+          "×60"
+        ]
+      },
+      {
+        "img": "sym/gummy.webp",
+        "name": "Passion fruit",
+        "values": [
+          "×1",
+          "×3.5",
+          "×50"
+        ]
+      },
+      {
+        "img": "sym/lolly.webp",
+        "name": "Ice cube",
+        "values": [
+          "×0.8",
+          "×3",
+          "×40"
+        ]
+      },
+      {
+        "img": "sym/twist.webp",
+        "name": "Mint",
+        "values": [
+          "×0.5",
+          "×2",
+          "×25"
+        ]
+      }
+    ],
+    "special": [
+      {
+        "img": [
+          "sym/key.webp"
+        ],
+        "name": "BONUS symbol",
+        "text": "3, 4 or 5 BONUS symbols on the board start the free spins: Mai Tai, Piña Colada or Zombie."
+      },
+      {
+        "img": [
+          "sym/kernel1.webp",
+          "sym/kernel2.webp",
+          "sym/kernel3.webp"
+        ],
+        "name": "Tropical bursts",
+        "text": "When the wins stop they burst: the rum bottle clears a cross, the tiki coconut a 3×3 square, the shaker geyser the whole board."
+      }
+    ]
+  }
 }

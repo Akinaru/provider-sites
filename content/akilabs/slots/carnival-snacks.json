@@ -31,37 +31,55 @@
   "features": [
     {
       "name": "Chain pop",
-      "text": "Winning cells stay marked and turn into multipliers that climb with every new win on them."
+      "text": "Winning cells stay marked and turn into multipliers that climb with every new win on them.",
+      "img": "sym/gummy.webp"
     },
     {
       "name": "The flashlight",
-      "text": "On the first win of a spin, the guard can switch on his flashlight and add its number to every winning cell."
+      "text": "On the first win of a spin, the guard can switch on his flashlight and add its number to every winning cell.",
+      "img": "bonus/gold-1.webp"
     },
     {
       "name": "Corn kernels",
-      "text": "When the wins stop, every kernel pops into popcorn and clears a cross, a 3×3 square or the whole board."
+      "text": "When the wins stop, every kernel pops into popcorn and clears a cross, a 3×3 square or the whole board.",
+      "img": "sym/kernel3.webp"
     },
     {
       "name": "Free spins",
-      "text": "During free spins, marked cells and multipliers stay from one spin to the next."
+      "text": "During free spins, marked cells and multipliers stay from one spin to the next.",
+      "img": "sym/key.webp"
     }
   ],
   "bonuses": [
     {
       "name": "Kitchen, Caravan and Cold room",
-      "text": "Three free-spins rooms behind the stand, each with its own scene."
+      "text": "Three free-spins rooms behind the stand, each with its own scene.",
+      "img": [
+        "bonus/card-gala.webp",
+        "bonus/card-yacht.webp",
+        "bonus/card-heliport.webp"
+      ]
     },
     {
       "name": "The Till",
-      "text": "A hold & win bonus with gold coins and golden tickets: a golden ticket doubles every coin on the board."
+      "text": "A hold & win bonus with gold coins and golden tickets: a golden ticket doubles every coin on the board.",
+      "img": [
+        "bonus/card-vault.webp"
+      ]
     },
     {
       "name": "Surprise bag",
-      "text": "A mystery pick that starts one of the bonuses at random."
+      "text": "A mystery pick that starts one of the bonuses at random.",
+      "img": [
+        "bonus/card-envelope.webp"
+      ]
     },
     {
       "name": "Extra patrol",
-      "text": "A switch in the BONUS menu that raises the bet for more chances to reach the free spins."
+      "text": "A switch in the BONUS menu that raises the bet for more chances to reach the free spins.",
+      "img": [
+        "bonus/card-chance.webp"
+      ]
     }
   ],
   "faq": [
@@ -87,5 +105,123 @@
     }
   ],
   "keyHasLogo": false,
-  "playUrl": ""
+  "playUrl": "",
+  "symbols": {
+    "tiers": [
+      "8–9",
+      "10–11",
+      "12+"
+    ],
+    "note": "Pays for 8 or more identical symbols anywhere on the board, shown as a multiple of the total bet.",
+    "pays": [
+      {
+        "img": "sym/hotdog.webp",
+        "name": "Hot dog",
+        "values": [
+          "×25",
+          "×100",
+          "×600"
+        ]
+      },
+      {
+        "img": "sym/cotton.webp",
+        "name": "Cotton candy",
+        "values": [
+          "×6",
+          "×40",
+          "×300"
+        ]
+      },
+      {
+        "img": "sym/apple.webp",
+        "name": "Candy apple",
+        "values": [
+          "×5",
+          "×20",
+          "×200"
+        ]
+      },
+      {
+        "img": "sym/popcorn.webp",
+        "name": "Popcorn",
+        "values": [
+          "×4",
+          "×8",
+          "×150"
+        ]
+      },
+      {
+        "img": "sym/soda.webp",
+        "name": "Soda",
+        "values": [
+          "×2.5",
+          "×6",
+          "×125"
+        ]
+      },
+      {
+        "img": "sym/berlingot.webp",
+        "name": "Berlingot",
+        "values": [
+          "×2",
+          "×5",
+          "×100"
+        ]
+      },
+      {
+        "img": "sym/lemon.webp",
+        "name": "Lemon candy",
+        "values": [
+          "×1.2",
+          "×4",
+          "×60"
+        ]
+      },
+      {
+        "img": "sym/gummy.webp",
+        "name": "Gummy bear",
+        "values": [
+          "×1",
+          "×3.5",
+          "×50"
+        ]
+      },
+      {
+        "img": "sym/lolly.webp",
+        "name": "Lollipop",
+        "values": [
+          "×0.8",
+          "×3",
+          "×40"
+        ]
+      },
+      {
+        "img": "sym/twist.webp",
+        "name": "Wrapped candy",
+        "values": [
+          "×0.5",
+          "×2",
+          "×25"
+        ]
+      }
+    ],
+    "special": [
+      {
+        "img": [
+          "sym/key.webp"
+        ],
+        "name": "FS symbol",
+        "text": "3, 4 or 5 FS symbols on the board start the free spins in the Kitchen, the Caravan or the Cold room."
+      },
+      {
+        "img": [
+          "sym/kernel1.webp",
+          "sym/kernel2.webp",
+          "sym/kernel3.webp"
+        ],
+        "name": "Corn kernels",
+        "text": "When the wins stop they pop: one kernel clears a cross, a handful clears a 3×3 square, the overflowing machine clears the whole board."
+      }
+    ]
+  }
 }

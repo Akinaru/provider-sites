@@ -1,11 +1,13 @@
 export type QA = { q: string; a: string };
 export type Named = { name: string; text: string };
+export type Pic = Named & { img?: string | string[] };
+export type Symbols = { tiers: string[]; note: string; pays: { img: string; name: string; values: string[] }[]; special: (Named & { img: string[] })[] };
 export type Slot = {
   slug: string; provider: string; order: number; name: string; tagline: string; genre: string;
   status: 'live' | 'soon' | 'dev'; color: string; summary: string;
   about: string[]; howToPlay: string[];
   specs: Record<string, string>; tags: string[];
-  features: Named[]; bonuses: Named[]; faq: QA[];
+  features: Pic[]; bonuses: Pic[]; faq: QA[]; symbols?: Symbols;
   keyHasLogo: boolean; playUrl: string;
   gallery: string[]; hasLogo: boolean; slide?: string; video?: string; poster?: string;
 };

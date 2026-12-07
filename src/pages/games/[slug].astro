@@ -73,24 +73,67 @@ const desc = `${slot.name}, a ${slot.specs.grid} ${slot.genre.toLowerCase()} by 
 
   {slot.howToPlay.length > 0 && (
     <section class="wrap how" style={`--tone:${slot.color}`}>
-      <h2 class="h-lg rv">How to play {slot.name}</h2>
-      <ol>{slot.howToPlay.map((p, i) => <li class="rv"><span class="n">{String(i + 1).padStart(2, '0')}</span><p>{p}</p></li>)}</ol>
+      <div class="band">
+        <h2 class="h-lg rv">How to play {slot.name}</h2>
+        <ol>{slot.howToPlay.map((p, i) => <li class="rv"><span class="big">{i + 1}</span><p>{p}</p></li>)}</ol>
+      </div>
+    </section>
+  )}
+
+  {slot.symbols && (
+    <section class="wrap syms" id="symbols" style={`--tone:${slot.color}`}>
+      <h2 class="h-lg rv">Symbols and pays</h2>
+      <p class="lead rv">{slot.symbols.note}</p>
+      <div class="ptable" style={`--c:${Math.ceil(slot.symbols.pays.length / 2)}`}>
+        {slot.symbols.pays.map((y) => (
+          <article class="rv">
+            <div class="pic"><img src={asset(slot.slug, y.img)} alt={`${y.name} symbol in ${slot.name}`} loading="lazy" /></div>
+            <h3>{y.name}</h3>
+            <dl>{y.values.map((v, i) => <div><dt>{slot.symbols!.tiers[i]}</dt><dd>{v}</dd></div>)}</dl>
+          </article>
+        ))}
+      </div>
+      <div class="spec rv">
+        {slot.symbols.special.map((y) => (
+          <article class="rv">
+            <div class="pic many" style={`--n:${y.img.length}`}>{y.img.map((i) => <img src={asset(slot.slug, i)} alt={`${y.name} in ${slot.name}`} loading="lazy" />)}</div>
+            <div><h3>{y.name}</h3><p>{y.text}</p></div>
+          </article>
+        ))}
+      </div>
     </section>
   )}
 
   {slot.features.length > 0 && (
     <section class="wrap feats" style={`--tone:${slot.color}`}>
       <h2 class="h-lg rv">Features</h2>
-      <div class="fgrid">
-        {slot.features.map((f, i) => <article class="rv"><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{f.name}</h3><p>{f.text}</p></article>)}
-      </div>
+      <ol class="flist">
+        {slot.features.map((f, i) => (
+          <li class="rv">
+            <span class="fn">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{f.name}</h3>
+            <p>{f.text}</p>
+            {f.img && <img src={asset(slot.slug, f.img as string)} alt="" loading="lazy" />}
+          </li>
+        ))}
+      </ol>
     </section>
   )}
 
   {slot.bonuses.length > 0 && (
     <section class="wrap bons" style={`--tone:${slot.color}`}>
       <h2 class="h-lg rv">Bonus games</h2>
-      <div class="blist">{slot.bonuses.map((b) => <div class="rv"><h3>{b.name}</h3><p>{b.text}</p></div>)}</div>
+      <div class="blist">
+        {slot.bonuses.map((b) => {
+          const imgs = ([] as string[]).concat(b.img ?? []);
+          return (
+            <article class="rv">
+              {imgs.length > 0 && <div class:list={['vis', imgs.length > 1 && 'fan']}>{imgs.map((i) => <img src={asset(slot.slug, i)} alt={`${b.name}, ${slot.name} bonus`} loading="lazy" />)}</div>}
+              <div class="bt"><h3>{b.name}</h3><p>{b.text}</p></div>
+            </article>
+          );
+        })}
+      </div>
     </section>
   )}
 
@@ -142,23 +185,79 @@ const desc = `${slot.name}, a ${slot.specs.grid} ${slot.genre.toLowerCase()} by 
   dd.tba { color: #b6b2c6; }
   @media (max-width: 900px) { .story { grid-template-columns: 1fr; } .specs { position: static; } }
 
-  .vid, .how, .feats, .bons, .gal { padding-top: clamp(70px, 9vw, 120px); }
+  .vid, .how, .feats, .bons, .gal, .syms { padding-top: clamp(70px, 9vw, 120px); }
   .vid .lead { margin: 12px 0 28px; }
   .player { border-radius: var(--r); overflow: hidden; background: #000; box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--tone) 60%, transparent); }
   .player video { display: block; width: 100%; aspect-ratio: 16 / 9; }
-  .how ol { list-style: none; margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-  .how li { background: var(--paper); border-radius: var(--r); padding: 26px; display: flex; flex-direction: column; gap: 14px; }
-  .how p { color: var(--muted); font-size: 17px; }
-  .n { font-family: var(--display); color: var(--tone); font-size: 15px; }
-  .fgrid { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .fgrid article { background: var(--paper); border-radius: var(--r); padding: 26px; min-height: 230px; display: flex; flex-direction: column; gap: 10px; transition: transform .3s; }
-  .fgrid article:hover { transform: translateY(-4px); }
-  h3 { font-weight: 800; font-size: 22px; text-transform: uppercase; }
-  .fgrid h3 { margin-top: auto; }
-  .fgrid p, .blist p { color: var(--muted); }
+  .syms { padding-top: clamp(70px, 9vw, 120px); }
+  .how .band { background: var(--ink); color: #fff; border-radius: var(--r); padding: clamp(32px, 5vw, 64px); }
+  .how ol { list-style: none; margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(24px, 4vw, 56px); counter-reset: s; }
+  .how li { display: flex; flex-direction: column; gap: 14px; }
+  .how .big { font-family: var(--display); font-size: clamp(56px, 6vw, 88px); line-height: .8; color: var(--tone); }
+  .how p { color: rgba(255,255,255,.78); font-size: 17px; }
+  h3 { font-weight: 800; font-size: 20px; text-transform: uppercase; line-height: 1.1; }
+  .pic { background: color-mix(in srgb, var(--tone) 11%, var(--bg)); border-radius: 18px; display: grid; place-items: center; }
+  .pic img { width: 74%; height: 74%; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(21,18,46,.18)); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .syms .lead { margin: 12px 0 0; max-width: 760px; }
+  .ptable { margin-top: 36px; display: grid; grid-template-columns: repeat(var(--c), 1fr); gap: 14px; }
+  .ptable article { background: var(--paper); border-radius: var(--r); padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .ptable .pic { aspect-ratio: 1; }
+  .ptable article:hover img { transform: scale(1.08) rotate(-3deg); }
+  .ptable h3 { font-size: 16px; padding: 0 6px; }
+  .ptable dl { display: flex; flex-direction: column; gap: 4px; padding: 0 6px; }
+  .ptable dl div { display: flex; justify-content: space-between; align-items: baseline; background: none; padding: 3px 0; border-radius: 0; border-top: 1px solid var(--bg); }
+  .ptable dt { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .ptable dd { font-family: var(--display); font-size: 17px; }
+  .ptable dl div:last-child dd { color: var(--tone); }
+  .spec { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .spec article { background: var(--paper); border-radius: var(--r); padding: 14px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+  .spec article > div:last-child { display: flex; flex-direction: column; gap: 8px; padding-right: 12px; }
+  .spec p, .bt p { color: var(--muted); }
+  .many { height: 170px; width: calc(84px * var(--n) + 70px); display: flex; justify-content: center; align-items: center; padding: 14px; }
+  .many img { width: auto; height: auto; max-height: 100%; max-width: 100px; flex: 0 1 auto; }
+  .many img + img { margin-left: -10px; }
+  .ptable article { background: none !important; padding: 0 !important; }
+  .ptable .pic { background: none; position: relative; }
+  .ptable .pic img { position: absolute; inset: 6%; width: 88%; height: 88%; }
+  .ptable article:hover img { transform: scale(1.08) rotate(-4deg); }
+  .ptable dl { border-top: 2px solid var(--ink); padding-top: 6px; }
+  .spec { margin-top: 40px; background: var(--tone); color: #fff; border-radius: var(--r); padding: clamp(28px, 4vw, 48px); gap: clamp(20px, 3vw, 40px) !important; }
+  .spec article { background: none !important; padding: 0 !important; }
+  .spec .pic { background: rgba(255,255,255,.14); border-radius: 50%; }
+  .spec .many { border-radius: 999px; }
+  .spec p { color: rgba(255,255,255,.82) !important; }
+  .flist { list-style: none; margin-top: 36px; border-bottom: 2px solid var(--ink); }
+  .flist li { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1.3fr) 160px; gap: clamp(16px, 3vw, 48px); align-items: center; padding: 26px 0; border-top: 2px solid var(--ink); }
+  .fn { font-family: var(--display); font-size: clamp(40px, 4vw, 60px); line-height: 1; color: var(--tone); }
+  .flist h3 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.4vw, 36px); line-height: 1; transition: color .3s; }
+  .flist p { color: var(--muted); font-size: 17px; }
+  .flist img { width: 140px; height: 140px; object-fit: contain; justify-self: end; filter: drop-shadow(0 12px 18px rgba(21,18,46,.22)); transform: rotate(6deg); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .flist li:hover img { transform: rotate(-6deg) scale(1.12); }
+  .flist li:hover h3 { color: var(--tone); }
+  @media (max-width: 760px) {
+    .flist li { grid-template-columns: 56px 1fr 84px; grid-template-areas: "n t i" "p p p"; row-gap: 10px; }
+    .fn { grid-area: n; font-size: 34px; } .flist h3 { grid-area: t; } .flist p { grid-area: p; } .flist img { grid-area: i; width: 80px; height: 80px; }
+  }
   .blist { margin-top: 36px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .blist div { border-radius: var(--r); padding: 26px 28px; background: var(--paper); border-left: 6px solid var(--tone); display: flex; flex-direction: column; gap: 8px; }
-  @media (max-width: 760px) { .blist { grid-template-columns: 1fr; } }
+  .blist article { background: var(--paper); border-radius: var(--r); padding: 14px; display: flex; flex-direction: column; gap: 18px; }
+  .vis { height: 300px; border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--tone) 30%, #fff), color-mix(in srgb, var(--tone) 12%, #fff) 70%); display: flex; align-items: center; justify-content: center; padding: 22px; }
+  .vis img { max-width: 100%; max-height: 100%; min-width: 0; object-fit: contain; border-radius: 14px; filter: drop-shadow(0 14px 24px rgba(21,18,46,.25)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .vis.fan img { max-width: 36%; }
+  .vis.fan img:nth-child(1) { transform: rotate(-7deg) translateX(14px); }
+  .vis.fan img:nth-child(2) { z-index: 1; transform: translateY(-6px); }
+  .vis.fan img:nth-child(3) { transform: rotate(7deg) translateX(-14px); }
+  .blist article:hover .vis img { transform: translateY(-8px); }
+  .blist article:hover .vis.fan img:nth-child(1) { transform: rotate(-11deg) translateX(-6px); }
+  .blist article:hover .vis.fan img:nth-child(3) { transform: rotate(11deg) translateX(6px); }
+  .bt { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 12px; }
+  @media (max-width: 1100px) { .ptable { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) {
+    .blist { grid-template-columns: 1fr; } .vis { height: 220px; }
+    .spec { grid-template-columns: 1fr; }
+    .spec article { grid-template-columns: 110px 1fr; gap: 16px; }
+    .many { height: 110px; }
+    .ptable { grid-template-columns: repeat(2, 1fr); } .many { width: 110px; height: 110px; } .many img { max-width: 52px; }
+  }
   .ggrid { margin-top: 36px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .ggrid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r); }
   .ggrid img:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
