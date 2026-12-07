@@ -9,7 +9,7 @@ export type Slot = {
   specs: Record<string, string>; tags: string[];
   features: Pic[]; bonuses: Pic[]; faq: QA[]; symbols?: Symbols;
   keyHasLogo: boolean; playUrl: string;
-  gallery: string[]; hasLogo: boolean; slide?: string; video?: string; poster?: string;
+  gallery: string[]; hasLogo: boolean; tile?: string; slide?: string; video?: string; poster?: string;
 };
 export type Provider = {
   id: string; order: number; name: string; domain: string; tagline: string; description: string; keywords: string[];
@@ -46,6 +46,7 @@ export const allSlots: Slot[] = Object.entries(slotFiles)
       slug, provider: prov, ...(s as any),
       gallery: files.filter((n) => n.startsWith('scene-')).sort(),
       hasLogo: files.includes('logo.webp'),
+      tile: files.includes('tile.webp') ? 'tile.webp' : undefined,
       slide: files.includes('slide.webp') ? 'slide.webp' : files.find((n) => n.startsWith('scene-')),
       video: files.includes('gameplay.mp4') ? 'gameplay.mp4' : undefined,
       poster: files.includes('gameplay-poster.webp') ? 'gameplay-poster.webp' : undefined,

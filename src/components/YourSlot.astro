@@ -1,0 +1,27 @@
+---
+import { provider } from '../lib/data';
+---
+<a href="/work-with-us/" class="ys rv">
+  <div class="box">
+    <span class="plus" aria-hidden="true">+</span>
+    <p class="big">Your slot<br />here</p>
+    <p class="sm">We design, draw, animate and ship slots for other brands too.</p>
+  </div>
+  <div class="row"><h3>Work with {provider.name}</h3><span class="go" aria-hidden="true">→</span></div>
+  <p class="gen">Custom slot development</p>
+</a>
+<style>
+  .ys { display: block; }
+  .box { aspect-ratio: 408 / 546; border-radius: 20px; border: 2px dashed color-mix(in srgb, var(--ink) 25%, transparent); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px; padding: 24px; transition: background .4s, border-color .4s, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .plus { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--display); font-size: 34px; display: grid; place-items: center; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .big { font-family: var(--display); font-size: clamp(26px, 2.4vw, 36px); line-height: 1; text-transform: uppercase; }
+  .sm { color: var(--muted); max-width: 220px; }
+  .ys:hover .box { background: var(--paper); border-color: var(--accent); transform: translateY(-8px); }
+  .ys:hover .plus { transform: rotate(90deg); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 18px 0 2px; }
+  h3 { font-weight: 800; font-size: 20px; text-transform: uppercase; }
+  .go { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); font-weight: 800; }
+  .ys:hover .go { background: var(--accent); color: var(--accent-ink); }
+  .gen { color: var(--muted); font-weight: 650; font-size: 15px; }
+  @media (max-width: 820px) { h3 { font-size: 15px; } .gen { font-size: 13px; } .sm { display: none; } .big { font-size: 20px; } .plus { width: 48px; height: 48px; font-size: 26px; } .go { width: 30px; height: 30px; } }
+</style>

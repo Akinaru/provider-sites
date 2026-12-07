@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import GameCard from '../../components/GameCard.astro';
+import YourSlot from '../../components/YourSlot.astro';
 import { provider, slots, STATUS } from '../../lib/data';
 const present = (Object.keys(STATUS) as (keyof typeof STATUS)[]).filter((k) => slots.some((s) => s.status === k));
 ---
@@ -17,7 +18,7 @@ const present = (Object.keys(STATUS) as (keyof typeof STATUS)[]).filter((k) => s
   </section>
   <section class="wrap">
     {slots.length
-      ? <div class="grid">{slots.map((s) => <GameCard slot={s} />)}</div>
+      ? <div class="grid">{slots.map((s) => <GameCard slot={s} />)}<YourSlot /></div>
       : <p class="soon">The first slots are in preparation. Come back soon.</p>}
   </section>
 </Base>
@@ -35,8 +36,7 @@ const present = (Object.keys(STATUS) as (keyof typeof STATUS)[]).filter((k) => s
   .lead { margin-top: 14px; }
   .filters { justify-content: center; margin-top: 30px; }
   .filters .chip { font-size: 14px; padding: 9px 14px; border-radius: 10px; cursor: pointer; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 64px; padding-bottom: 120px; }
-  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 44px 28px; } }
-  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 268px)); justify-content: center; gap: 48px 28px; padding-bottom: 120px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 36px 16px; } }
   .soon { text-align: center; font-size: 20px; color: var(--muted); padding-bottom: 120px; }
 </style>
