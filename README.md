@@ -20,7 +20,6 @@ VideoObject, FAQPage, BreadcrumbList, Service), `sitemap-index.xml`, `robots.txt
   (`order` 1 = newest, shown first; `live` = Out now, `soon` = Coming soon, `dev` = In the lab), `playUrl` (link to the game, optional).
 - `content/<provider>/assets/<slot>/`: `tile.webp` (3:4 lobby tile, used in the game grids), `key.webp` (16:9 key art), `card.webp` (fallback when there is no tile), `logo.webp`, `slide.webp`
   (hero background when there is no video), `scene-N.webp` (gallery), `gameplay.mp4` + `gameplay-poster.webp`, `sym/` (symbol art) and `bonus/` (bonus art) used by `symbols`, `features[].img` and `bonuses[].img` in the slot JSON.
-- `art-source/`: masters of the pictures made for the site (Tiki Twist tile: ChatGPT bridge, prompt next to it).
 - `content/<provider>/assets/studio/mark.svg`: the provider mark (white SVG, recoloured in CSS).
 
 ## Gameplay videos
