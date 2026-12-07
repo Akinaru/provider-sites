@@ -28,8 +28,8 @@ const extra = slot.tags.length > 3 ? slot.tags.length - 3 : 0;
   .tile .pic { aspect-ratio: 408 / 546; }
   .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
   .pic .logo { position: absolute; inset: auto 0 6% 0; margin: auto; width: 56%; height: auto; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
-  .st { position: absolute; left: 12px; top: 12px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.94); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
-  [data-status='soon'] .st { background: var(--ink); color: #fff; }
+  .st { position: absolute; left: 12px; top: 12px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.94); color: var(--night); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  [data-status='soon'] .st { background: var(--night); color: #fff; }
   .shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); transform: translateX(-120%); transition: transform .9s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
   .card:hover .pic { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--tone) 70%, transparent); }
   .card:hover .pic img { transform: scale(1.04); }

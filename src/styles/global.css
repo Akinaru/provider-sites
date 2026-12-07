@@ -13,6 +13,14 @@
   --muted: #5e5a78;
   --chip: #e9e6f0;
   --line: #e4e0ea;
+  --on-ink: #ffffff;     /* text on --ink blocks */
+  --sub: #b9b5d0;        /* soft text on --ink blocks */
+  --sub2: #8d88ab;
+  --field: #efedf2;
+  --nav: #ffffff;
+  --nav-item: #eceaf1;
+  --night: #15122e;      /* always dark (video hero) */
+  color-scheme: light;
   --r: 24px;
   --r-sm: 14px;
   --pad: clamp(12px, 1.4vw, 20px);
@@ -20,6 +28,23 @@
   --text: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   /* --accent and --accent-ink are set per provider in Base.astro */
 }
+/* dark mode: page and footer swap colours */
+:root[data-theme='dark'] {
+  --bg: #15122e;
+  --paper: #201c40;
+  --ink: #f6f4f1;
+  --muted: #a7a3c2;
+  --chip: #2d2954;
+  --line: #2f2b55;
+  --on-ink: #15122e;
+  --sub: #5e5a78;
+  --sub2: #77739a;
+  --field: #2a2650;
+  --nav: #201c40;
+  --nav-item: #2d2954;
+  color-scheme: dark;
+}
+body { transition: background .3s, color .3s; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -43,7 +68,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   display: inline-flex; align-items: center; gap: .6em;
   font-family: var(--display); font-size: 15px; letter-spacing: .01em;
   padding: 18px 28px; border-radius: 999px;
-  background: var(--ink); color: #fff;
+  background: var(--ink); color: var(--on-ink);
   transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s;
 }
 .btn:hover { transform: translateY(-2px); }
@@ -62,7 +87,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .chip.out { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); }
 
 .icon-btn {
-  width: 56px; height: 56px; border-radius: var(--r-sm); background: #efedf2;
+  width: 56px; height: 56px; border-radius: var(--r-sm); background: var(--field);
   display: grid; place-items: center; transition: background .2s, transform .2s;
 }
 .icon-btn:hover { background: var(--chip); transform: translateY(-2px); }

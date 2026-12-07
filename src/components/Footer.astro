@@ -19,23 +19,44 @@ import { provider, slots, siblings, siteUrl } from '../lib/data';
     <div class="legal">
       <span class="age">18+</span>
       <p>Our games are for adults only. Please play responsibly. Gambling can be addictive: set limits and seek help if it stops being fun. <a href="/responsible-gaming/">Learn more</a>.</p>
+      <div class="end">
+        <button class="theme" type="button" aria-label="Switch dark / light mode" title="Dark / light mode">
+          <span class="opt sun" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>Light</span>
+          <span class="opt moon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Dark</span>
+        </button>
       <p class="copy">© {new Date().getFullYear()} {provider.name} · Built on {provider.platform}</p>
+      </div>
     </div>
   </div>
 </footer>
 <style>
-  .foot { background: var(--ink); color: #fff; border-radius: var(--r); padding: clamp(28px, 4vw, 56px); padding-bottom: 130px; }
+  .foot { background: var(--ink); color: var(--on-ink); border-radius: var(--r); padding: clamp(28px, 4vw, 56px); padding-bottom: 130px; }
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
   .id { max-width: 440px; }
-  .tag { margin-top: 12px; color: #b9b5d0; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; }
-  .desc { margin-top: 14px; color: #8d88ab; font-size: 15px; }
+  .tag { margin-top: 12px; color: var(--sub); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; }
+  .desc { margin-top: 14px; color: var(--sub2); font-size: 15px; }
   .cols { display: flex; gap: 64px; flex-wrap: wrap; }
   .cols div { display: flex; flex-direction: column; gap: 8px; }
-  h4 { font-family: var(--display); font-weight: 400; font-size: 14px; color: #8d88ab; margin-bottom: 6px; }
+  h4 { font-family: var(--display); font-weight: 400; font-size: 14px; color: var(--sub2); margin-bottom: 6px; }
   .cols a { font-weight: 650; }
   .cols a:hover { color: var(--accent); }
-  .legal { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; color: #b9b5d0; font-size: 14px; }
+  .legal { margin-top: 48px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--on-ink) 14%, transparent); display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; color: var(--sub); font-size: 14px; }
   .legal a { text-decoration: underline; }
-  .age { font-family: var(--display); font-size: 15px; border: 2px solid currentColor; border-radius: 50%; width: 46px; height: 46px; display: grid; place-items: center; color: #fff; }
-  @media (max-width: 760px) { .legal { grid-template-columns: auto 1fr; } .copy { grid-column: 1 / -1; } }
+  .age { font-family: var(--display); font-size: 15px; border: 2px solid currentColor; border-radius: 50%; width: 46px; height: 46px; display: grid; place-items: center; color: var(--on-ink); }
+  .end { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+  .theme { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--on-ink) 10%, transparent); }
+  .theme::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--accent); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  :global([data-theme='dark']) .theme::before { transform: translateX(100%); }
+  .opt { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 16px; font-weight: 750; font-size: 14px; color: var(--sub); transition: color .3s; }
+  .opt svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .moon svg { fill: currentColor; stroke: none; }
+  :global(:root:not([data-theme='dark'])) .sun, :global([data-theme='dark']) .moon { color: var(--accent-ink); }
+  @media (max-width: 760px) { .legal { grid-template-columns: auto 1fr; } .end { grid-column: 1 / -1; align-items: flex-start; } }
 </style>
+<script>
+  document.querySelector('.theme')?.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+  });
+</script>
