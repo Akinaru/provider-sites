@@ -1,0 +1,212 @@
+{
+  "order": 1,
+  "name": "Angel Crush",
+  "tagline": "Cupid’s apprentice is aiming at you.",
+  "status": "dev",
+  "color": "#e2407c",
+  "genre": "Ways slot · heavenly romance",
+  "summary": "Cupid’s apprentice, too sexy for paradise, shoots her arrows from a marble garden above the clouds. Heart WILDs multiply each other and walk across the reels in the free spins.",
+  "about": [
+    "Angel Crush takes you to a garden-temple of white marble and gold, high above the clouds. Its angel is Cupid’s apprentice, a little too sexy for paradise, and she aims her arrows at the players.",
+    "It is a 5×4 slot with 1024 ways to win. Heart WILDs carry ×2, ×3 or ×5 and multiply each other; in the free spins they stay on the board and walk to the left, growing at every step."
+  ],
+  "howToPlay": [
+    "Choose your bet and spin. Same symbols on adjacent reels from the left pay, on 3, 4 or 5 reels: 1024 ways, no paylines.",
+    "Heart WILDs land on reels 2 to 5 with ×2, ×3 or ×5. When a win goes through several hearts, their multipliers are multiplied together.",
+    "At any spin the angel can shoot 1 to 3 of Cupid’s arrows. Every cell she hits turns into a heart WILD."
+  ],
+  "specs": {
+    "grid": "5×4",
+    "pays": "1024 ways",
+    "rtp": "96.20%",
+    "maxWin": "10,000×",
+    "modes": "7"
+  },
+  "tags": [
+    "1024 ways",
+    "Heart WILDs",
+    "Multipliers",
+    "Walking WILDs",
+    "Bonus buy"
+  ],
+  "features": [
+    {
+      "name": "Heart WILDs",
+      "text": "Hearts land with ×2, ×3 or ×5, and several hearts in one win multiply each other.",
+      "img": "feat/feat-0.webp"
+    },
+    {
+      "name": "Cupid’s Arrows",
+      "text": "The angel fires 1 to 3 arrows at random: every cell she hits becomes a heart WILD.",
+      "img": "feat/feat-1.webp"
+    },
+    {
+      "name": "Walking WILDs",
+      "text": "In the free spins, every heart stays, walks one reel to the left before each spin and grows on the way. On reel 1 it sticks until the end, and the hearts that reach it merge into it.",
+      "img": "feat/feat-2.webp"
+    }
+  ],
+  "bonuses": [
+    {
+      "name": "Three dates",
+      "text": "3, 4 or 5 FS symbols start Rendez-vous (8 spins), Candlelight Dinner (10 spins, WILDs ×3 or more) or Love at First Sight (12 spins, WILDs +2 per step). 3 FS during the bonus: +4 spins.",
+      "img": [
+        "bonus/card-date.webp",
+        "bonus/card-candle.webp",
+        "bonus/card-crush.webp"
+      ]
+    },
+    {
+      "name": "Seventh Heaven",
+      "text": "A buy-only respin game around a giant heart WILD. Every big win through it makes it grow, from 2×2 up to the full height, and adds to its multiplier.",
+      "img": [
+        "bonus/card-heaven.webp"
+      ]
+    },
+    {
+      "name": "Angel’s Wish",
+      "text": "The mystery buy: the angel grants one of the free-spin bonuses at random, including Paradise, 15 spins that only the Wish can give.",
+      "img": [
+        "bonus/card-wish.webp"
+      ]
+    },
+    {
+      "name": "Angel Chance",
+      "text": "Bet ×1.5 and the free spins come about 2.6 times as often.",
+      "img": [
+        "bonus/card-ante.webp"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is Angel Crush released?",
+      "a": "Angel Crush is still in the lab. It will be released on Stake Engine casinos once it is finished."
+    },
+    {
+      "q": "What is the RTP of Angel Crush?",
+      "a": "Angel Crush is tuned to 96.20% in every mode."
+    },
+    {
+      "q": "What is the maximum win?",
+      "a": "The maximum win is 10,000 times the bet."
+    },
+    {
+      "q": "How do the walking WILDs work?",
+      "a": "In the free spins every heart WILD stays on the board. Before each spin it walks one reel to the left and its multiplier grows. On reel 1 it sticks until the end of the bonus, and the hearts that walk onto it add their multipliers to it."
+    },
+    {
+      "q": "Can I play on mobile?",
+      "a": "Yes. The game is built for phones, tablets and desktop."
+    }
+  ],
+  "keyHasLogo": true,
+  "playUrl": "",
+  "symbols": {
+    "tiers": [
+      "3",
+      "4",
+      "5"
+    ],
+    "note": "Pays per way for the same symbol on 3, 4 or 5 adjacent reels from the left, shown as a multiple of the total bet. Heart WILDs multiply the ways they are on.",
+    "pays": [
+      {
+        "img": "sym/tiara.webp",
+        "name": "Angel tiara",
+        "values": [
+          "×0.5",
+          "×2",
+          "×10"
+        ]
+      },
+      {
+        "img": "sym/bow.webp",
+        "name": "Cupid’s bow",
+        "values": [
+          "×0.4",
+          "×1.5",
+          "×6"
+        ]
+      },
+      {
+        "img": "sym/perfume.webp",
+        "name": "Love potion",
+        "values": [
+          "×0.3",
+          "×1",
+          "×4"
+        ]
+      },
+      {
+        "img": "sym/letter.webp",
+        "name": "Love letter",
+        "values": [
+          "×0.2",
+          "×0.8",
+          "×3"
+        ]
+      },
+      {
+        "img": "sym/rose.webp",
+        "name": "Rose",
+        "values": [
+          "×0.1",
+          "×0.4",
+          "×1.5"
+        ]
+      },
+      {
+        "img": "sym/macaron.webp",
+        "name": "Macaron",
+        "values": [
+          "×0.1",
+          "×0.4",
+          "×1.2"
+        ]
+      },
+      {
+        "img": "sym/peach.webp",
+        "name": "Peach",
+        "values": [
+          "×0.1",
+          "×0.3",
+          "×1"
+        ]
+      },
+      {
+        "img": "sym/grapes.webp",
+        "name": "Grapes",
+        "values": [
+          "×0.1",
+          "×0.2",
+          "×0.8"
+        ]
+      },
+      {
+        "img": "sym/feather.webp",
+        "name": "Feather",
+        "values": [
+          "×0.1",
+          "×0.2",
+          "×0.5"
+        ]
+      }
+    ],
+    "special": [
+      {
+        "img": [
+          "sym/wild.webp"
+        ],
+        "name": "Heart WILD",
+        "text": "Lands on reels 2 to 5 with ×2, ×3 or ×5 and replaces every paying symbol. Several hearts in one win multiply each other."
+      },
+      {
+        "img": [
+          "sym/scatter.webp"
+        ],
+        "name": "FS",
+        "text": "3, 4 or 5 anywhere start the free spins: Rendez-vous, Candlelight Dinner or Love at First Sight."
+      }
+    ]
+  }
+}

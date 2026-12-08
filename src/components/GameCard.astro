@@ -40,5 +40,7 @@ const extra = slot.tags.length > 3 ? slot.tags.length - 3 : 0;
   .card:hover .go { background: var(--tone); color: #fff; transform: translateX(4px); }
   .gen { color: var(--muted); font-weight: 650; font-size: 15px; margin-bottom: 12px; }
   .chip.tone { background: var(--tone); color: #fff; }
+  .chips { flex-wrap: nowrap; gap: 6px; overflow: hidden; }
+  .chip { font-size: 11px; padding: 4px 7px; white-space: nowrap; }
   @media (max-width: 820px) { h3 { font-size: 15px; } .gen { font-size: 13px; margin: 0; } .chips { display: none; } .go { width: 30px; height: 30px; } .st { font-size: 10px; padding: 5px 9px; left: 8px; top: 8px; } }
 </style>
