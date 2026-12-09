@@ -57,8 +57,10 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
     <section class="wrap" aria-label="Featured game">
       <a href={`/games/${featured.slug}/`} class="feat rv" style={`--tone:${featured.color}`}>
         <div class="fpic">
-          <img src={asset(featured.slug, 'key.webp')} alt={`${featured.name} by ${provider.name}`} loading="lazy" />
-          {!featured.keyHasLogo && featured.hasLogo && <img class="flogo" src={asset(featured.slug, 'logo.webp')} alt="" />}
+          {featured.shot
+            ? <img src={asset(featured.slug, featured.shot)} alt={`${featured.name} by ${provider.name}, in game`} loading="lazy" />
+            : <img src={asset(featured.slug, 'key.webp')} alt={`${featured.name} by ${provider.name}`} loading="lazy" />}
+          {!featured.shot && !featured.keyHasLogo && featured.hasLogo && <img class="flogo" src={asset(featured.slug, 'logo.webp')} alt="" />}
         </div>
         <div class="finfo">
           <span class="chip on">{STATUS[featured.status]}</span>

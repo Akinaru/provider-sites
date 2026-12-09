@@ -77,6 +77,9 @@ for slot, j in JOBS.items():
         save(trim(src(j['logo']).convert('RGBA')), f'{slot}/logo.webp', 900, 90)
     if 'logo_cut' in j:
         save(trim(soft_cut(SLOTS / j['logo_cut'])), f'{slot}/logo.webp', 900, 90)
+    shot = ROOT / 'art-source' / f'{slot}-shot.png'  # game screenshot for the home page (scripts/shoot_game.mjs)
+    if shot.exists():
+        save(Image.open(shot).convert('RGB'), f'{slot}/shot.webp', 1920, 86)
     if 'slide' in j:
         save(src(j['slide']).convert('RGB'), f'{slot}/slide.webp', 1920)
     for i, g in enumerate(j.get('gallery', []), 1):
