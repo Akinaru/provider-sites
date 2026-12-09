@@ -33,6 +33,11 @@ python3 scripts/sync_tiles.py      # then commit content/*/assets/*/tile.webp
 ```
 Older slots without a `thumbnails/` folder (Grumpy Mole, Carnival Snacks, Ice Cold Agent) keep their committed tile.
 
+## Slot art
+`python3 scripts/import_slot_art.py [slot ...]` copies key, card, logo, slide and gallery from the slot folders.
+Composed pictures it needs are kept in `art-source/` (key = `thumbnails/background-16x9.png` + `thumbnails/character.png`,
+the logo is added on top by the page; Angel Crush logo = its in-game title parts put back together).
+
 ## Gameplay videos
 Recorded from the real game build (silent headless Chrome + the slot's mock RGS, replay of a real book event):
 ```

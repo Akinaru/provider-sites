@@ -96,11 +96,15 @@
       "a": "In the free spins every heart WILD stays on the board. Before each spin it walks one reel to the left and its multiplier grows. On reel 1 it sticks until the end of the bonus, and the hearts that walk onto it add their multipliers to it."
     },
     {
+      "q": "Can I buy the bonus?",
+      "a": "Yes. Where bonus buys are allowed, the BONUS menu offers the three dates, Seventh Heaven and Angel’s Wish, plus the Angel Chance switch."
+    },
+    {
       "q": "Can I play on mobile?",
       "a": "Yes. The game is built for phones, tablets and desktop."
     }
   ],
-  "keyHasLogo": true,
+  "keyHasLogo": false,
   "playUrl": "",
   "symbols": {
     "tiers": [

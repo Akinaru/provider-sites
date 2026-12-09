@@ -49,15 +49,27 @@ JOBS = {
                     'carnival-snacks/public/art/scenes/kitchen/bg.webp', 'carnival-snacks/public/art/scenes/coldroom/bg.webp'],
     },
     'cocktail-mambo': {
-        'key': 'cocktail-mambo/public/art/scenes/base-landscape.webp',
+        # key: art-source/cocktail-mambo-key.png = thumbnails/background-16x9.png + thumbnails/character.png (logo added by the page)
+        'key': 'provider-sites/art-source/cocktail-mambo-key.png',
         'logo': 'cocktail-mambo-workshop/art-source/raw/logo/logo.webp',
         'slide': 'cocktail-mambo/public/art/scenes/terrace/bg.webp',
         'gallery': ['cocktail-mambo/public/art/scenes/bar/bg.webp', 'cocktail-mambo/public/art/scenes/terrace/bg.webp',
-                    'cocktail-mambo/public/art/scenes/terrace-day/bg.webp'],
+                    'cocktail-mambo/public/art/scenes/terrace-day/bg.webp', 'provider-sites/art-source/cocktail-mambo-freespins.png'],
+    },
+    'angel-crush': {
+        # key: thumbnails/background-16x9.png + thumbnails/character.png; logo: public/art/ui/titles parts put back together
+        'key': 'provider-sites/art-source/angel-crush-key.png',
+        'logo': 'provider-sites/art-source/angel-crush-logo.png',
+        'slide': 'angel-crush/thumbnails/background-16x9.png',
+        'gallery': ['angel-crush/public/art/scenes/sunset/bg.webp', 'provider-sites/art-source/angel-crush-play-1.webp',
+                    'provider-sites/art-source/angel-crush-play-2.webp', 'provider-sites/art-source/angel-crush-play-3.webp'],
     },
 }
 
+ONLY = sys.argv[1:]  # optional: slot names to import, e.g. angel-crush
 for slot, j in JOBS.items():
+    if ONLY and slot not in ONLY:
+        continue
     key = src(j['key']).convert('RGB')
     save(key, f'{slot}/key.webp', 1920)
     save(key, f'{slot}/card.webp', 960)
@@ -71,7 +83,8 @@ for slot, j in JOBS.items():
         save(src(g).convert('RGB'), f'{slot}/scene-{i}.webp', 1600)
 
 # studio marks
-for pid, svg in [('akilabs', 'aki-labs-brand/logo-mark/final/aki-mark.svg'), ('ouja', 'ouja-games-brand/logo-mark/final/ouja-mark.svg')]:
+for pid, svg in [('akilabs', 'aki-labs-brand/logo-mark/final/aki-mark.svg'), ('ouja', 'ouja-games-brand/logo-mark/final/ouja-mark.svg'),
+                 ('hotbrownie', 'hot-brownie-games-brand/logo-mark/final/hot-brownie-mark.svg')]:
     d = ROOT / 'content' / pid / 'assets/studio'
     d.mkdir(parents=True, exist_ok=True)
     (d / 'mark.svg').write_bytes((SLOTS / svg).read_bytes())
