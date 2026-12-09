@@ -6,7 +6,8 @@ only the content changes. Each site only talks about its own provider: no link t
 | Provider | Folder | Domain | Slots |
 |---|---|---|---|
 | Aki Labs | `content/akilabs/` | akilabs.akinaru.fr | Carnival Snacks, Ice Cold Agent, Grumpy Mole |
-| Ouja Games | `content/ouja/` | ouja.akinaru.fr | Tiki Twist |
+| Ouja Games | `content/ouja/` | ouja.akinaru.fr | Cocktail Mambo |
+| Hot Brownie Games | `content/hotbrownie/` | hotbrowniegames.akinaru.fr | Angel Crush |
 
 ## Pages
 Home (gameplay videos in the hero), Games, one page per slot (video, how to play, features, bonus games,
@@ -18,9 +19,19 @@ VideoObject, FAQPage, BreadcrumbList, Service), `sitemap-index.xml`, `robots.txt
 - `content/<provider>/provider.json`: name, domain, tagline, SEO description and keywords, story, values, colour.
 - `content/<provider>/slots/<slot>.json`: texts, specs, tags, features, bonus games, FAQ, status
   (`order` 1 = newest, shown first; `live` = Out now, `soon` = Coming soon, `dev` = In the lab), `playUrl` (link to the game, optional).
-- `content/<provider>/assets/<slot>/`: `tile.webp` (3:4 lobby tile, used in the game grids), `key.webp` (16:9 key art), `card.webp` (fallback when there is no tile), `logo.webp`, `slide.webp`
+- `content/<provider>/assets/<slot>/`: `tile.webp` (3:4 lobby tile, used in the game grids, see *Lobby tiles*), `key.webp` (16:9 key art), `card.webp` (fallback when there is no tile), `logo.webp`, `slide.webp`
   (hero background when there is no video), `scene-N.webp` (gallery), `gameplay.mp4` + `gameplay-poster.webp`, `sym/` (symbol art) and `bonus/` (bonus art) used by `symbols`, `features[].img` and `bonuses[].img` in the slot JSON.
 - `content/<provider>/assets/studio/mark.svg`: the provider mark (white SVG, recoloured in CSS).
+
+## Lobby tiles
+The official 3:4 tile of a slot is always in the slot's own folder: `<slot>/thumbnails/<provider>_<slot>_3x4.png`
+(e.g. `angel-crush/thumbnails/hot-brownie-games_angel-crush_3x4.png`). It is the tile uploaded to Stake Engine.
+If it is not there, the slot is not on Engine yet: the site shows no tile for it (the card falls back to
+`card.webp`) and the tile is added later. To copy the tiles into the site:
+```
+python3 scripts/sync_tiles.py      # then commit content/*/assets/*/tile.webp
+```
+Older slots without a `thumbnails/` folder (Grumpy Mole, Carnival Snacks, Ice Cold Agent) keep their committed tile.
 
 ## Gameplay videos
 Recorded from the real game build (silent headless Chrome + the slot's mock RGS, replay of a real book event):
@@ -35,14 +46,15 @@ The slot needs a fresh `dist/` (`pnpm build` in the slot). Pick a big-win event 
 npm install
 npm run dev                         # Aki Labs, http://127.0.0.1:4321 (no contact form in dev)
 PROVIDER=ouja npm run dev           # Ouja Games
+PROVIDER=hotbrownie npm run dev     # Hot Brownie Games
 npm run build && npm run serve      # production build + server with the form, http://127.0.0.1:4331
 ```
 
 ## Coolify
 One application per provider, all from this repository (branch `main`):
 - Build pack: Dockerfile. Port 80.
-- Build argument: `PROVIDER=akilabs` (or `ouja`).
-- Domain: `https://akilabs.akinaru.fr` (or `https://ouja.akinaru.fr`). DNS: an `A` record per sub-domain
+- Build argument: `PROVIDER=akilabs` (or `ouja`, `hotbrownie`).
+- Domain: `https://akilabs.akinaru.fr` (or `https://ouja.akinaru.fr`, `https://hotbrowniegames.akinaru.fr`). DNS: an `A` record per sub-domain
   (or a `*.akinaru.fr` wildcard) to the Coolify server.
 - Contact form: messages always appear in the application logs. To receive them, add environment variables:
   `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO` (and `CONTACT_FROM`), and/or `CONTACT_WEBHOOK`

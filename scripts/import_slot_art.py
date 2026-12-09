@@ -10,7 +10,7 @@ SLOTS = ROOT.parent
 sys.path.insert(0, str(SLOTS / 'aki-labs-skills/skills/aki-art-production/tools'))
 from cutlib import soft_cut  # cut by the exact background colour
 
-PROVIDER_OF = {'tiki-twist': 'ouja'}  # every other slot is Aki Labs
+PROVIDER_OF = {'cocktail-mambo': 'ouja', 'angel-crush': 'hotbrownie'}  # every other slot is Aki Labs
 OUT = None
 
 def save(img, dest, width, q=82):
@@ -48,12 +48,12 @@ JOBS = {
         'gallery': ['carnival-snacks/public/art/scenes/base-landscape.webp', 'carnival-snacks/public/art/scenes/caravan/bg.webp',
                     'carnival-snacks/public/art/scenes/kitchen/bg.webp', 'carnival-snacks/public/art/scenes/coldroom/bg.webp'],
     },
-    'tiki-twist': {
-        'key': 'tiki-twist/public/art/scenes/base-landscape.webp',
-        'logo': 'tiki-twist/public/art/ui/titles/logo.webp',
-        'slide': 'tiki-twist/public/art/scenes/terrace/bg.webp',
-        'gallery': ['tiki-twist/public/art/scenes/bar/bg.webp', 'tiki-twist/public/art/scenes/terrace/bg.webp',
-                    'tiki-twist/public/art/scenes/terrace-day/bg.webp'],
+    'cocktail-mambo': {
+        'key': 'cocktail-mambo/public/art/scenes/base-landscape.webp',
+        'logo': 'cocktail-mambo-workshop/art-source/raw/logo/logo.webp',
+        'slide': 'cocktail-mambo/public/art/scenes/terrace/bg.webp',
+        'gallery': ['cocktail-mambo/public/art/scenes/bar/bg.webp', 'cocktail-mambo/public/art/scenes/terrace/bg.webp',
+                    'cocktail-mambo/public/art/scenes/terrace-day/bg.webp'],
     },
 }
 
