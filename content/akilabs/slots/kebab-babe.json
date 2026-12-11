@@ -1,0 +1,231 @@
+{
+  "order": 1,
+  "name": "Kebab Babe",
+  "tagline": "Hot off the spit.",
+  "status": "dev",
+  "color": "#f57204",
+  "genre": "Cascading slot · kebab shop",
+  "summary": "A little neighbourhood kebab shop, a blonde chef with a red bandana behind the counter and a menu board where every menu is a bonus.",
+  "about": [
+    "Kebab Babe opens the door of a small corner kebab shop: the spit turns behind the counter, the drinks fridge hums and the street goes by outside the window. The chef serves with a wink and a big kebab knife, and every menu on her board opens a different bonus.",
+    "It is a 6×5 cascading slot where 8 or more identical symbols anywhere pay. Sauce splashes clear whole zones of the board and marked cells build up multipliers win after win."
+  ],
+  "howToPlay": [
+    "Choose your bet and spin. Any group of 8 or more identical symbols anywhere on the 6×5 board pays.",
+    "Winning symbols leave and new ones fall in. Each winning cell stays marked, and when it wins again it becomes a multiplier that climbs one step per win, from x2 up to x100.",
+    "Sauce splashes wait on the board. When no win is left, they all splash: the white sauce bottle hits a cross, the harissa pot a 3×3 square, the samurai sauce bottle the whole board."
+  ],
+  "specs": {
+    "grid": "6×5",
+    "pays": "8+ anywhere",
+    "rtp": "96.20%",
+    "maxWin": "5,000×",
+    "modes": "7"
+  },
+  "tags": [
+    "Cascades",
+    "Multipliers",
+    "Hold & Win",
+    "Bonus buy"
+  ],
+  "features": [
+    {
+      "name": "Chain Rush",
+      "text": "Winning cells stay marked and turn into multipliers that climb with every new win on them, up to x100.",
+      "img": "sym/golden-doner-spit.webp"
+    },
+    {
+      "name": "The chef's knife",
+      "text": "On the first win of a spin, the chef can draw her knife and add its number, from +2 to +50, to every winning cell.",
+      "img": "feat/feat-1.webp"
+    },
+    {
+      "name": "Sauce splashes",
+      "text": "When the wins stop, every sauce splashes and clears a cross, a 3×3 square or the whole board.",
+      "img": "sym/samurai-sauce.webp"
+    },
+    {
+      "name": "Free spins",
+      "text": "3, 4 or 5 FS symbols serve a menu of free spins. Marked cells and multipliers stay from one spin to the next.",
+      "img": "sym/fs.webp"
+    }
+  ],
+  "bonuses": [
+    {
+      "name": "Classic, Maxi and Giant Menu",
+      "text": "Three menus, three free-spins bonuses: heat lamps that mark cells, the chef's knife on the first win of every spin, or a start with 8 cells already at x2.",
+      "img": [
+        "bonus/card-classic.webp",
+        "bonus/card-maxi.webp",
+        "bonus/card-giant.webp"
+      ]
+    },
+    {
+      "name": "Salad Tomato Onion",
+      "text": "A hold & win bonus at sunset: lettuce, tomato, onion and red cabbage fill the order ticket and every ingredient that lands stays in place.",
+      "img": [
+        "bonus/card-salad.webp"
+      ]
+    },
+    {
+      "name": "Chef's Surprise",
+      "text": "A mystery pick where the chef chooses the menu, and the only way to the Royal Kebab: 6 FS symbols and 15 free spins.",
+      "img": [
+        "bonus/card-surprise.webp"
+      ]
+    },
+    {
+      "name": "Lunch Rush",
+      "text": "A switch in the BONUS menu that doubles the bet for more chances to reach the free spins.",
+      "img": [
+        "bonus/card-lunch-rush.webp"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Where can I play Kebab Babe?",
+      "a": "Kebab Babe is coming soon to Stake Engine casinos."
+    },
+    {
+      "q": "What is the RTP of Kebab Babe?",
+      "a": "Kebab Babe is designed to return 96.20% to the player in every mode."
+    },
+    {
+      "q": "What is the maximum win?",
+      "a": "The maximum win is 5,000 times the bet."
+    },
+    {
+      "q": "What do the sauce splashes do?",
+      "a": "When no win is left, every sauce on the board splashes at once: the white sauce bottle clears a cross, the harissa pot a 3×3 square and the samurai sauce bottle the whole board. Every cell in the zone climbs one step, new symbols fall in and the cascades start again."
+    },
+    {
+      "q": "Can I buy the bonus?",
+      "a": "Yes. Where bonus buys are allowed, the BONUS menu offers the Classic, Maxi and Giant Menu, Salad Tomato Onion and the Chef's Surprise, plus the Lunch Rush switch."
+    },
+    {
+      "q": "Can I play on mobile?",
+      "a": "Yes. The game is built for phones, tablets and desktop."
+    }
+  ],
+  "keyHasLogo": false,
+  "playUrl": "",
+  "symbols": {
+    "tiers": [
+      "8–9",
+      "10–11",
+      "12+"
+    ],
+    "note": "Pays for 8 or more identical symbols anywhere on the board, shown as a multiple of the total bet.",
+    "pays": [
+      {
+        "img": "sym/golden-doner-spit.webp",
+        "name": "Golden doner spit",
+        "values": [
+          "×25",
+          "×100",
+          "×600"
+        ]
+      },
+      {
+        "img": "sym/kebab-plate.webp",
+        "name": "Kebab plate",
+        "values": [
+          "×6",
+          "×40",
+          "×300"
+        ]
+      },
+      {
+        "img": "sym/kebab-sandwich.webp",
+        "name": "Kebab sandwich",
+        "values": [
+          "×5",
+          "×20",
+          "×200"
+        ]
+      },
+      {
+        "img": "sym/fries.webp",
+        "name": "Fries",
+        "values": [
+          "×4",
+          "×8",
+          "×150"
+        ]
+      },
+      {
+        "img": "sym/soda-can.webp",
+        "name": "Soda can",
+        "values": [
+          "×2.5",
+          "×6",
+          "×125"
+        ]
+      },
+      {
+        "img": "sym/tomato.webp",
+        "name": "Tomato",
+        "values": [
+          "×2",
+          "×5",
+          "×100"
+        ]
+      },
+      {
+        "img": "sym/red-onion.webp",
+        "name": "Red onion",
+        "values": [
+          "×1.2",
+          "×4",
+          "×60"
+        ]
+      },
+      {
+        "img": "sym/red-cabbage.webp",
+        "name": "Red cabbage",
+        "values": [
+          "×1",
+          "×3.5",
+          "×50"
+        ]
+      },
+      {
+        "img": "sym/green-chili.webp",
+        "name": "Green chili",
+        "values": [
+          "×0.8",
+          "×3",
+          "×40"
+        ]
+      },
+      {
+        "img": "sym/lettuce.webp",
+        "name": "Lettuce",
+        "values": [
+          "×0.5",
+          "×2",
+          "×25"
+        ]
+      }
+    ],
+    "special": [
+      {
+        "img": [
+          "sym/fs.webp"
+        ],
+        "name": "FS symbol",
+        "text": "3, 4 or 5 FS symbols on the board start the free spins: Classic Menu, Maxi Menu or Giant Menu."
+      },
+      {
+        "img": [
+          "sym/white-sauce.webp",
+          "sym/harissa.webp",
+          "sym/samurai-sauce.webp"
+        ],
+        "name": "Sauce splashes",
+        "text": "When the wins stop they splash: the white sauce bottle clears a cross, the harissa pot a 3×3 square, the samurai sauce bottle the whole board."
+      }
+    ]
+  }
+}

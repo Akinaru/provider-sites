@@ -1,0 +1,52 @@
+{
+  "name": "Botl Games",
+  "domain": "botlgames.akinaru.fr",
+  "order": 4,
+  "tagline": "Freshly uncapped every week",
+  "description": "Botl Games is an independent slot game studio bottling bright, fizzy online slots for Stake Engine, with a new game uncapped every week.",
+  "keywords": [
+    "slot game studio",
+    "online slots",
+    "slot provider",
+    "Stake Engine slots",
+    "new slots every week",
+    "slot development"
+  ],
+  "intro": [
+    "Freshly",
+    "uncapped",
+    "every",
+    "week.",
+    "Bright, fizzy slots, bottled with the same hand-made finish."
+  ],
+  "about": "Botl Games is an independent slot studio with one promise: a new game uncapped every week. Every slot gets its own world, its own maths and its own bonus games, drawn, animated and tested until it feels hand-made.",
+  "story": [
+    "Botl Games started with a simple idea: the best moment is when the cap pops. So we built a studio around one promise, a new slot every week, without cutting corners on quality.",
+    "We are a small, independent team that handles the whole process in-house: game design, mathematics, illustration, animation, sound and front-end development. A shared production pipeline lets us move fast and keep every game polished.",
+    "Our slots run on Stake Engine. They are made for phones first, play smoothly on desktop, and every mode returns 96.20% to the player. Each game is tested on hundreds of millions of simulated rounds before it reaches a casino."
+  ],
+  "values": [
+    {
+      "name": "Fresh every week",
+      "text": "A steady release rhythm, so there is always a new bottle to open."
+    },
+    {
+      "name": "Bright worlds",
+      "text": "Rich, readable art and big characters that you recognise at a glance."
+    },
+    {
+      "name": "Honest maths",
+      "text": "Clear rules, 96.20% RTP in every mode, and simulations on hundreds of millions of rounds."
+    },
+    {
+      "name": "Made for phones",
+      "text": "Portrait and landscape layouts, light loading and smooth animations on any device."
+    }
+  ],
+  "color": "#2fa866",
+  "colorInk": "#ffffff",
+  "mark": "studio/mark.svg",
+  "platform": "Stake Engine",
+  "email": "",
+  "socials": []
+}

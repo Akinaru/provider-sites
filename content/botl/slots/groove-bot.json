@@ -1,0 +1,246 @@
+{
+  "order": 1,
+  "name": "Groove Bot",
+  "tagline": "The factory went quiet. The robot didn’t.",
+  "status": "soon",
+  "color": "#1aa89c",
+  "genre": "Cluster slot · robot band",
+  "summary": "In an abandoned vinyl factory, a happy robot built from its old machines plays every night the music a big record label tried to silence. Fill the VU meters to start the Remix, the Drop and records up to ×10.",
+  "about": [
+    "Groove Bot takes you into an old vinyl factory that a big record label closed down. Out of its machines a cheerful robot was born, with a turntable spinning in his belly, and every night he plays the music the label wanted to silence, from his loft to a full factory festival.",
+    "It is a 6×5 cascading slot where groups of 5 or more identical symbols pay. A VU meter sits above every column: light all six and the robot scratches a Remix; in the free spins, fill them all and the Drop wins him a certified record that multiplies every win."
+  ],
+  "howToPlay": [
+    "Choose your bet and spin. A group of 5 or more identical symbols touching each other (left, right, up or down) pays. Winning symbols leave, new ones fall in, and wins are counted again.",
+    "Every column has a VU meter. When a winning group has a symbol in a column, its meter lights up until the end of the spin. All 6 lit in the same spin: the Remix, once per spin.",
+    "3, 4 or 5 FS logos on the board at the end of a spin start the free spins. There the VU meters fill in segments and stay from spin to spin."
+  ],
+  "specs": {
+    "grid": "6×5",
+    "pays": "Clusters 5+",
+    "rtp": "96.20%",
+    "maxWin": "5,000×",
+    "modes": "7"
+  },
+  "tags": [
+    "Cluster pays",
+    "Cascades",
+    "Remix",
+    "Multipliers",
+    "Bonus buy"
+  ],
+  "features": [
+    {
+      "name": "Cluster cascades",
+      "text": "5 or more identical symbols touching each other pay. Winners leave, the others fall and new symbols drop in, as long as there is a win.",
+      "img": "feat/feat-0.webp"
+    },
+    {
+      "name": "The Remix",
+      "text": "Light all 6 VU meters in one spin and the robot scratches: every symbol except the FS logos drops again, and every column gets a vinyl WILD.",
+      "img": "feat/feat-1.webp"
+    },
+    {
+      "name": "The Drop",
+      "text": "In the free spins, all 6 VU meters full start the Drop: the robot wins the next record, Silver ×2, Gold ×3, Platinum ×5 or Diamond ×10, for every win until the end, plus 2 free spins.",
+      "img": "feat/feat-2.webp"
+    }
+  ],
+  "bonuses": [
+    {
+      "name": "Three shows",
+      "text": "3, 4 or 5 FS logos start the Garage Gig (8 spins), the Loft Concert (10 spins, every VU meter starts with one segment lit) or the Factory Festival (12 spins, starts with the Silver record ×2). 3 FS logos during the show: +4 spins.",
+      "img": [
+        "bonus/card-gig.webp",
+        "bonus/card-concert.webp",
+        "bonus/card-festival.webp"
+      ]
+    },
+    {
+      "name": "The Battle",
+      "text": "A buy-only respin game against the record label’s plastic idol. Winning respins light the robot’s VU meters, and all 6 lit win a round: the multiplier climbs from ×1 up to ×20. Every respin without a win breaks one of the idol’s 5 records; all broken, the Battle is over.",
+      "img": [
+        "bonus/card-battle.webp"
+      ]
+    },
+    {
+      "name": "Sealed Sleeve",
+      "text": "The mystery buy: the sleeve gives 3, 4, 5 or 6 FS logos at random and opens the matching show, including the Legend Night, 15 spins that start with the Gold record ×3 and that only the sleeve can give.",
+      "img": [
+        "bonus/card-sleeve.webp"
+      ]
+    },
+    {
+      "name": "Full Volume",
+      "text": "Bet ×1.5 and the free spins come about 2.5 times as often.",
+      "img": [
+        "bonus/card-chance.webp"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is Groove Bot released?",
+      "a": "Groove Bot is coming soon to Stake Engine casinos."
+    },
+    {
+      "q": "What is the RTP of Groove Bot?",
+      "a": "Groove Bot is tuned to 96.20% in every mode."
+    },
+    {
+      "q": "What is the maximum win?",
+      "a": "The maximum win is 5,000 times the bet, in every mode. The round ends as soon as it is reached."
+    },
+    {
+      "q": "How do the VU meters work?",
+      "a": "Each column has a VU meter that lights up when a winning group touches that column. In the base game, all 6 lit in the same spin start the Remix. In the free spins the meters fill in 3 segments and stay from spin to spin; all 6 full start the Drop, which gives the next record multiplier and 2 more free spins."
+    },
+    {
+      "q": "Can I buy the bonus?",
+      "a": "Yes. Where bonus buys are allowed, the BONUS menu offers the three free-spin shows, the Battle and the Sealed Sleeve, plus the Full Volume switch."
+    },
+    {
+      "q": "Can I play on mobile?",
+      "a": "Yes. The game is built for phones, tablets and desktop."
+    }
+  ],
+  "keyHasLogo": false,
+  "playUrl": "",
+  "symbols": {
+    "tiers": [
+      "5–6",
+      "7–8",
+      "9–10",
+      "11–12",
+      "13–15",
+      "16+"
+    ],
+    "note": "Pays for a group of identical symbols touching each other, by size of the group, shown as a multiple of the total bet. The vinyl WILD counts in every group it touches.",
+    "pays": [
+      {
+        "img": "sym/mic.webp",
+        "name": "Golden microphone",
+        "values": [
+          "×7",
+          "×18",
+          "×35",
+          "×90",
+          "×300",
+          "×2,000"
+        ]
+      },
+      {
+        "img": "sym/guitar.webp",
+        "name": "Electric guitar",
+        "values": [
+          "×5.5",
+          "×14",
+          "×29",
+          "×70",
+          "×240",
+          "×1,200"
+        ]
+      },
+      {
+        "img": "sym/boombox.webp",
+        "name": "Boombox",
+        "values": [
+          "×4.5",
+          "×11",
+          "×22",
+          "×55",
+          "×180",
+          "×800"
+        ]
+      },
+      {
+        "img": "sym/headphones.webp",
+        "name": "Headphones",
+        "values": [
+          "×3.5",
+          "×9",
+          "×18",
+          "×45",
+          "×140",
+          "×600"
+        ]
+      },
+      {
+        "img": "sym/cassette.webp",
+        "name": "Cassette",
+        "values": [
+          "×1.8",
+          "×4.5",
+          "×9",
+          "×22",
+          "×90",
+          "×500"
+        ]
+      },
+      {
+        "img": "sym/knob.webp",
+        "name": "Volume knob",
+        "values": [
+          "×1.5",
+          "×3.5",
+          "×7",
+          "×18",
+          "×70",
+          "×400"
+        ]
+      },
+      {
+        "img": "sym/sticks.webp",
+        "name": "Drumsticks",
+        "values": [
+          "×1.2",
+          "×3",
+          "×6",
+          "×15",
+          "×55",
+          "×300"
+        ]
+      },
+      {
+        "img": "sym/pick.webp",
+        "name": "Guitar pick",
+        "values": [
+          "×1",
+          "×2.2",
+          "×4.5",
+          "×11",
+          "×30",
+          "×70"
+        ]
+      },
+      {
+        "img": "sym/note.webp",
+        "name": "Music note",
+        "values": [
+          "×0.8",
+          "×1.8",
+          "×3.6",
+          "×9",
+          "×22",
+          "×55"
+        ]
+      }
+    ],
+    "special": [
+      {
+        "img": [
+          "sym/wild.webp"
+        ],
+        "name": "Vinyl WILD",
+        "text": "Replaces every paying symbol and counts in every group it touches, even two groups at once. The Remix puts one in every column."
+      },
+      {
+        "img": [
+          "sym/scatter.webp"
+        ],
+        "name": "FS logo",
+        "text": "3, 4 or 5 anywhere start the free spins: the Garage Gig, the Loft Concert or the Factory Festival. It stays in place during the cascades."
+      }
+    ]
+  }
+}

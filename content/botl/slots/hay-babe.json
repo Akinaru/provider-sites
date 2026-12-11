@@ -1,0 +1,216 @@
+{
+  "order": 2,
+  "name": "Hay Babe",
+  "tagline": "The hottest farmer in the county is turning up the heat.",
+  "status": "soon",
+  "color": "#d21527",
+  "genre": "Ways slot · farmyard heatwave",
+  "summary": "A red-haired pin-up farmer keeps the farm running alone in the middle of a heatwave. Sun WILDs multiply each other, the sun strikes the reels, and in the free spins the WILDs walk across the board.",
+  "about": [
+    "Hay Babe takes you to a red barn among golden wheat fields, on the hottest day of the summer. Its farmer, in braids, cowboy hat and boots, works alone on the farm and dresses lighter and lighter as the temperature climbs.",
+    "It is a 5×4 slot with 1024 ways to win. Sun WILDs carry ×2, ×3 or ×5 and multiply each other; in the free spins they stay on the board and walk to the left, growing at every step."
+  ],
+  "howToPlay": [
+    "Choose your bet and spin. Same symbols on adjacent reels from the left pay, on 3, 4 or 5 reels: 1024 ways, no paylines.",
+    "Sun WILDs land on reels 2 to 5 with ×2, ×3 or ×5. When a win goes through several suns, their multipliers are multiplied together.",
+    "At any spin the sun can strike 1 to 3 cells. Every cell it hits turns into a sun WILD."
+  ],
+  "specs": {
+    "grid": "5×4",
+    "pays": "1024 ways",
+    "rtp": "96.20%",
+    "maxWin": "10,000×",
+    "modes": "7"
+  },
+  "tags": [
+    "1024 ways",
+    "Sun WILDs",
+    "Multipliers",
+    "Walking WILDs",
+    "Bonus buy"
+  ],
+  "features": [
+    {
+      "name": "Sun WILDs",
+      "text": "Suns land with ×2, ×3 or ×5, and several suns in one win multiply each other.",
+      "img": "feat/feat-0.webp"
+    },
+    {
+      "name": "Heat Strike",
+      "text": "The sun strikes 1 to 3 cells at random: every cell it hits becomes a sun WILD.",
+      "img": "feat/feat-1.webp"
+    },
+    {
+      "name": "Walking WILDs",
+      "text": "In the free spins, every sun stays, walks one reel to the left before each spin and grows on the way. On reel 1 it sticks until the end, and the suns that reach it merge into it.",
+      "img": "feat/feat-2.webp"
+    }
+  ],
+  "bonuses": [
+    {
+      "name": "Three heat levels",
+      "text": "3, 4 or 5 FS symbols start Haymaking (8 spins), Heatwave (10 spins, WILDs ×3 or more) or Scorcher (12 spins, WILDs +2 per step). 3 FS during the bonus: +4 spins.",
+      "img": [
+        "bonus/card-date.webp",
+        "bonus/card-candle.webp",
+        "bonus/card-crush.webp"
+      ]
+    },
+    {
+      "name": "Blazing Sun",
+      "text": "A buy-only respin game around a giant 2×2 sun WILD. Every winning respin raises the thermometer one step, from ×1 up to ×18, and gives back the 5 respins.",
+      "img": [
+        "bonus/card-heaven.webp"
+      ]
+    },
+    {
+      "name": "Weather Report",
+      "text": "The mystery buy: the forecast picks one of the free-spin bonuses at random, including Record Heat, 15 spins that only the Weather Report can give.",
+      "img": [
+        "bonus/card-wish.webp"
+      ]
+    },
+    {
+      "name": "Farmer’s Luck",
+      "text": "Bet ×1.5 and the free spins come about 2.6 times as often.",
+      "img": [
+        "bonus/card-ante.webp"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is Hay Babe released?",
+      "a": "Hay Babe is coming soon to Stake Engine casinos."
+    },
+    {
+      "q": "What is the RTP of Hay Babe?",
+      "a": "Hay Babe is tuned to 96.20% in every mode."
+    },
+    {
+      "q": "What is the maximum win?",
+      "a": "The maximum win is 10,000 times the bet."
+    },
+    {
+      "q": "How do the walking WILDs work?",
+      "a": "In the free spins every sun WILD stays on the board. Before each spin it walks one reel to the left and its multiplier grows. On reel 1 it sticks until the end of the bonus, and the suns that walk onto it add their multipliers to it."
+    },
+    {
+      "q": "Can I buy the bonus?",
+      "a": "Yes. Where bonus buys are allowed, the BONUS menu offers Haymaking, Heatwave, Scorcher, Blazing Sun and the Weather Report, plus the Farmer’s Luck switch."
+    },
+    {
+      "q": "Can I play on mobile?",
+      "a": "Yes. The game is built for phones, tablets and desktop."
+    }
+  ],
+  "keyHasLogo": false,
+  "playUrl": "",
+  "symbols": {
+    "tiers": [
+      "3",
+      "4",
+      "5"
+    ],
+    "note": "Pays per way for the same symbol on 3, 4 or 5 adjacent reels from the left, shown as a multiple of the total bet. Sun WILDs multiply the ways they are on.",
+    "pays": [
+      {
+        "img": "sym/tractor.webp",
+        "name": "Tractor",
+        "values": [
+          "×0.5",
+          "×2",
+          "×10"
+        ]
+      },
+      {
+        "img": "sym/pig.webp",
+        "name": "Piglet",
+        "values": [
+          "×0.4",
+          "×1.5",
+          "×6"
+        ]
+      },
+      {
+        "img": "sym/rooster.webp",
+        "name": "Rooster",
+        "values": [
+          "×0.3",
+          "×1",
+          "×4"
+        ]
+      },
+      {
+        "img": "sym/pumpkin.webp",
+        "name": "Pumpkin",
+        "values": [
+          "×0.2",
+          "×0.8",
+          "×3"
+        ]
+      },
+      {
+        "img": "sym/horseshoe.webp",
+        "name": "Horseshoe",
+        "values": [
+          "×0.1",
+          "×0.4",
+          "×1.5"
+        ]
+      },
+      {
+        "img": "sym/can.webp",
+        "name": "Watering can",
+        "values": [
+          "×0.1",
+          "×0.4",
+          "×1.2"
+        ]
+      },
+      {
+        "img": "sym/milk.webp",
+        "name": "Milk bottle",
+        "values": [
+          "×0.1",
+          "×0.3",
+          "×1"
+        ]
+      },
+      {
+        "img": "sym/corn.webp",
+        "name": "Corn",
+        "values": [
+          "×0.1",
+          "×0.2",
+          "×0.8"
+        ]
+      },
+      {
+        "img": "sym/cabbage.webp",
+        "name": "Cabbage",
+        "values": [
+          "×0.1",
+          "×0.2",
+          "×0.5"
+        ]
+      }
+    ],
+    "special": [
+      {
+        "img": [
+          "sym/wild.webp"
+        ],
+        "name": "Sun WILD",
+        "text": "Lands on reels 2 to 5 with ×2, ×3 or ×5 and replaces every paying symbol. Several suns in one win multiply each other."
+      },
+      {
+        "img": [
+          "sym/scatter.webp"
+        ],
+        "name": "FS",
+        "text": "3, 4 or 5 anywhere start the free spins: Haymaking, Heatwave or Scorcher."
+      }
+    ]
+  }
+}

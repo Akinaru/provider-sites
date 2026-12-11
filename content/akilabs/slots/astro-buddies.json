@@ -1,0 +1,209 @@
+{
+  "order": 2,
+  "name": "Astro Buddies",
+  "tagline": "One small spin, one giant flag.",
+  "status": "soon",
+  "color": "#2f7bff",
+  "genre": "Ways slot · space adventure",
+  "summary": "An astronaut and his little flying satellite live on the Moon next to their rocket. Plant flag WILDs, and in the free spins every flag sticks and pushes one global multiplier up to ×10.",
+  "about": [
+    "Astro Buddies takes you to the surface of the Moon, where a stocky astronaut with a gold visor and his little cube satellite live next to their rocket. When the free spins start, they climb aboard and the bonus is played in the rocket’s cockpit.",
+    "It is a 5×4 slot with 1024 ways to win. The WILD is a flag planted on reels 2 to 5. In the free spins every flag stays stuck until the end, and the number of stuck flags sets one multiplier for every win: ×2, ×3, ×5 or ×10."
+  ],
+  "howToPlay": [
+    "Choose your bet and spin. Same symbols on adjacent reels from the left pay, on 3, 4 or 5 reels: 1024 ways, no paylines.",
+    "Flag WILDs land on reels 2 to 5 and replace every paying symbol except FS. In the base game they carry no multiplier.",
+    "3, 4 or 5 FS symbols anywhere start the free spins: Liftoff (8 spins), Orbit (10 spins) or Moonshot (12 spins)."
+  ],
+  "specs": {
+    "grid": "5×4",
+    "pays": "1024 ways",
+    "rtp": "96.20%",
+    "maxWin": "10,000×",
+    "modes": "6"
+  },
+  "tags": [
+    "1024 ways",
+    "Sticky WILDs",
+    "Multipliers",
+    "Hold & Win",
+    "Bonus buy"
+  ],
+  "features": [
+    {
+      "name": "Flag WILDs",
+      "text": "The flag lands on reels 2 to 5, takes one cell and replaces every paying symbol except FS.",
+      "img": "feat/feat-0.webp"
+    },
+    {
+      "name": "Sticky flags",
+      "text": "In the free spins every flag that lands stays stuck until the end. 1–2 flags give ×2, 3–5 give ×3, 6–9 give ×5 and 10 or more give ×10 on every win of the spin.",
+      "img": "feat/feat-1.webp"
+    },
+    {
+      "name": "Meteor Shower",
+      "text": "A buy-only hold & collect game: meteorites worth ×1, ×2, ×5 or ×20 the bet fall on the grid and stay until the end.",
+      "img": "feat/feat-2.webp"
+    }
+  ],
+  "bonuses": [
+    {
+      "name": "Liftoff, Orbit and Moonshot",
+      "text": "3, 4 or 5 FS symbols start Liftoff (8 spins), Orbit (10 spins) or Moonshot (12 spins) in the rocket’s cockpit. Flags stick and the global multiplier climbs up to ×10. 3 FS during the bonus: +5 spins.",
+      "img": [
+        "bonus/card-liftoff.webp",
+        "bonus/card-orbit.webp",
+        "bonus/card-moonshot.webp"
+      ]
+    },
+    {
+      "name": "Meteor Shower",
+      "text": "The grid starts empty with 3 respins. Meteorites land and stay, and every landing sets the respins back to 3. The satellite collects every meteorite on the grid, each x2 flag doubles the total, and a full grid doubles it once more.",
+      "img": [
+        "bonus/card-meteor.webp"
+      ]
+    },
+    {
+      "name": "Mystery",
+      "text": "The mystery buy opens one of the free-spin bonuses at random: Liftoff 45%, Orbit 30%, Moonshot 18% or Galaxy 7%, 15 spins that start with 3 flags already stuck and that only the Mystery can give.",
+      "img": [
+        "bonus/card-mystery.webp"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is Astro Buddies released?",
+      "a": "Astro Buddies is coming soon to Stake Engine casinos."
+    },
+    {
+      "q": "What is the RTP of Astro Buddies?",
+      "a": "Astro Buddies is tuned to 96.20% in every mode."
+    },
+    {
+      "q": "What is the maximum win?",
+      "a": "The maximum win is 10,000 times the bet."
+    },
+    {
+      "q": "How do the sticky flags work?",
+      "a": "In the free spins every flag WILD that lands stays on its cell until the end of the bonus. The number of stuck flags gives one multiplier for every win of the spin: ×2 for 1 or 2 flags, ×3 for 3 to 5, ×5 for 6 to 9 and ×10 for 10 or more."
+    },
+    {
+      "q": "Can I buy the bonus?",
+      "a": "Yes. Where bonus buys are allowed, the BONUS menu offers Liftoff, Orbit, Moonshot, the Meteor Shower and the Mystery."
+    },
+    {
+      "q": "Can I play on mobile?",
+      "a": "Yes. The game is built for phones, tablets and desktop."
+    }
+  ],
+  "keyHasLogo": false,
+  "playUrl": "",
+  "symbols": {
+    "tiers": [
+      "3",
+      "4",
+      "5"
+    ],
+    "note": "Pays per way for the same symbol on 3, 4 or 5 adjacent reels from the left, shown as a multiple of the total bet. In the free spins, the flag multiplier applies to every win.",
+    "pays": [
+      {
+        "img": "sym/helmet.webp",
+        "name": "Gold helmet",
+        "values": [
+          "×0.5",
+          "×2",
+          "×10"
+        ]
+      },
+      {
+        "img": "sym/rocket.webp",
+        "name": "Rocket",
+        "values": [
+          "×0.4",
+          "×1.5",
+          "×6"
+        ]
+      },
+      {
+        "img": "sym/rover.webp",
+        "name": "Moon rover",
+        "values": [
+          "×0.3",
+          "×1",
+          "×4"
+        ]
+      },
+      {
+        "img": "sym/jetpack.webp",
+        "name": "Jetpack",
+        "values": [
+          "×0.2",
+          "×0.8",
+          "×3"
+        ]
+      },
+      {
+        "img": "sym/telescope.webp",
+        "name": "Telescope",
+        "values": [
+          "×0.1",
+          "×0.4",
+          "×1.5"
+        ]
+      },
+      {
+        "img": "sym/radio.webp",
+        "name": "Radio",
+        "values": [
+          "×0.1",
+          "×0.4",
+          "×1.2"
+        ]
+      },
+      {
+        "img": "sym/icecream.webp",
+        "name": "Space ice cream",
+        "values": [
+          "×0.1",
+          "×0.3",
+          "×1"
+        ]
+      },
+      {
+        "img": "sym/oxygen.webp",
+        "name": "Oxygen tank",
+        "values": [
+          "×0.1",
+          "×0.2",
+          "×0.8"
+        ]
+      },
+      {
+        "img": "sym/boot.webp",
+        "name": "Moon boot",
+        "values": [
+          "×0.1",
+          "×0.2",
+          "×0.5"
+        ]
+      }
+    ],
+    "special": [
+      {
+        "img": [
+          "sym/wild.webp"
+        ],
+        "name": "Flag WILD",
+        "text": "Lands on reels 2 to 5 and replaces every paying symbol except FS. In the free spins it stays stuck until the end of the bonus."
+      },
+      {
+        "img": [
+          "sym/scatter.webp"
+        ],
+        "name": "FS",
+        "text": "3, 4 or 5 anywhere start the free spins: Liftoff, Orbit or Moonshot."
+      }
+    ]
+  }
+}

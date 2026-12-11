@@ -5,9 +5,13 @@ only the content changes. Each site only talks about its own provider: no link t
 
 | Provider | Folder | Domain | Slots |
 |---|---|---|---|
-| Aki Labs | `content/akilabs/` | akilabs.akinaru.fr | Carnival Snacks, Ice Cold Agent, Grumpy Mole |
+| Aki Labs | `content/akilabs/` | akilabs.akinaru.fr | Kebab Babe, Astro Buddies, Carnival Snacks, Ice Cold Agent, Grumpy Mole |
 | Ouja Games | `content/ouja/` | ouja.akinaru.fr | Cocktail Mambo |
 | Hot Brownie Games | `content/hotbrownie/` | hotbrowniegames.akinaru.fr | Angel Crush |
+| Botl Games | `content/botl/` | botlgames.akinaru.fr | Groove Bot, Hay Babe |
+| Palm Club | `content/palmclub/` | palmclub.akinaru.fr | none yet (the home shows the mark) |
+
+Release dates and states of every slot: `aki-labs-journal/fiches-de-route/` (one spreadsheet per provider). Keep each slot's `status` in line with it.
 
 ## Pages
 Home (gameplay videos in the hero), Games, one page per slot (video, how to play, features, bonus games,
@@ -52,14 +56,16 @@ npm install
 npm run dev                         # Aki Labs, http://127.0.0.1:4321 (no contact form in dev)
 PROVIDER=ouja npm run dev           # Ouja Games
 PROVIDER=hotbrownie npm run dev     # Hot Brownie Games
+PROVIDER=botl npm run dev           # Botl Games
+PROVIDER=palmclub npm run dev       # Palm Club
 npm run build && npm run serve      # production build + server with the form, http://127.0.0.1:4331
 ```
 
 ## Coolify
 One application per provider, all from this repository (branch `main`):
 - Build pack: Dockerfile. Port 80.
-- Build argument: `PROVIDER=akilabs` (or `ouja`, `hotbrownie`).
-- Domain: `https://akilabs.akinaru.fr` (or `https://ouja.akinaru.fr`, `https://hotbrowniegames.akinaru.fr`). DNS: an `A` record per sub-domain
+- Build argument: `PROVIDER=akilabs` (or `ouja`, `hotbrownie`, `botl`, `palmclub`).
+- Domain: `https://akilabs.akinaru.fr` (or `https://ouja.akinaru.fr`, `https://hotbrowniegames.akinaru.fr`, `https://botlgames.akinaru.fr`, `https://palmclub.akinaru.fr`). DNS: an `A` record per sub-domain
   (or a `*.akinaru.fr` wildcard) to the Coolify server.
 - Contact form: messages always appear in the application logs. To receive them, add environment variables:
   `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO` (and `CONTACT_FROM`), and/or `CONTACT_WEBHOOK`

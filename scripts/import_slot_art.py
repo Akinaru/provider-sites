@@ -10,7 +10,7 @@ SLOTS = ROOT.parent
 sys.path.insert(0, str(SLOTS / 'aki-labs-skills/skills/aki-art-production/tools'))
 from cutlib import soft_cut  # cut by the exact background colour
 
-PROVIDER_OF = {'cocktail-mambo': 'ouja', 'angel-crush': 'hotbrownie'}  # every other slot is Aki Labs
+PROVIDER_OF = {'cocktail-mambo': 'ouja', 'angel-crush': 'hotbrownie', 'groove-bot': 'botl', 'hay-babe': 'botl'}  # every other slot is Aki Labs
 OUT = None
 
 def save(img, dest, width, q=82):
@@ -64,6 +64,41 @@ JOBS = {
         'gallery': ['angel-crush/public/art/scenes/sunset/bg.webp', 'provider-sites/art-source/angel-crush-play-1.webp',
                     'provider-sites/art-source/angel-crush-play-2.webp', 'provider-sites/art-source/angel-crush-play-3.webp'],
     },
+    'groove-bot': {
+        # key: thumbnails/background-16x9.png + thumbnails/character.png; logo: public/art/ui/titles parts put back together
+        'key': 'provider-sites/art-source/groove-bot-key.png',
+        'logo': 'provider-sites/art-source/groove-bot-logo.png',
+        'slide': 'groove-bot/thumbnails/background-16x9.png',
+        'gallery': ['groove-bot/public/art/scenes/loft/bg.webp', 'groove-bot/public/art/scenes/loft-night/bg.webp',
+                    'groove-bot/thumbnails/background-16x9.png', 'groove-bot/public/art/transitions/blind.webp'],
+    },
+    'kebab-babe': {
+        # key: thumbnails/background-16x9.png + thumbnails/character.png; logo: public/art/ui/titles parts put back together;
+        # scenes: public/art/scenes/<name> layers flattened at rest
+        'key': 'provider-sites/art-source/kebab-babe-key.png',
+        'logo': 'provider-sites/art-source/kebab-babe-logo.png',
+        'slide': 'provider-sites/art-source/kebab-babe-shop.png',
+        'gallery': ['provider-sites/art-source/kebab-babe-shop.png', 'provider-sites/art-source/kebab-babe-night.png',
+                    'provider-sites/art-source/kebab-babe-sunset.png', 'kebab-babe/thumbnails/background-16x9.png'],
+    },
+    'astro-buddies': {
+        # key: Moon scene (bg + props from the manifest) + Spine rest poses of the astronaut and the satellite;
+        # logo: public/art/ui/titles parts put back together (logo-parts.json); scenes: decor composites from the manifests
+        'key': 'provider-sites/art-source/astro-buddies-key.png',
+        'logo': 'provider-sites/art-source/astro-buddies-logo.png',
+        'slide': 'provider-sites/art-source/astro-buddies-moon.png',
+        'gallery': ['provider-sites/art-source/astro-buddies-moon.png', 'provider-sites/art-source/astro-buddies-cockpit.png',
+                    'provider-sites/art-source/astro-buddies-meteor.png', 'astro-buddies/public/art/transitions/doors.webp'],
+    },
+    'hay-babe': {
+        # key: thumbnails/background-16x9.png + thumbnails/character.png; logo: public/art/ui/titles parts put back together;
+        # gallery: living decors drawn still (garden view shifted to hide a leftover mark on the crate)
+        'key': 'provider-sites/art-source/hay-babe-key.png',
+        'logo': 'provider-sites/art-source/hay-babe-logo.png',
+        'slide': 'hay-babe/thumbnails/background-16x9.png',
+        'gallery': ['provider-sites/art-source/hay-babe-scene-1.png', 'provider-sites/art-source/hay-babe-scene-2.png',
+                    'provider-sites/art-source/hay-babe-scene-3.png', 'provider-sites/art-source/hay-babe-scene-4.png'],
+    },
 }
 
 ONLY = sys.argv[1:]  # optional: slot names to import, e.g. angel-crush
@@ -86,8 +121,10 @@ for slot, j in JOBS.items():
         save(src(g).convert('RGB'), f'{slot}/scene-{i}.webp', 1600)
 
 # studio marks
-for pid, svg in [('akilabs', 'aki-labs-brand/logo-mark/final/aki-mark.svg'), ('ouja', 'ouja-games-brand/logo-mark/final/ouja-mark.svg'),
-                 ('hotbrownie', 'hot-brownie-games-brand/logo-mark/final/hot-brownie-mark.svg')]:
+for pid, svg in [('akilabs', 'providers/aki-labs-brand/logo-mark/final/aki-mark.svg'), ('ouja', 'providers/ouja-games-brand/logo-mark/final/ouja-mark.svg'),
+                 ('hotbrownie', 'providers/hot-brownie-games-brand/logo-mark/final/hot-brownie-mark.svg'),
+                 ('botl', 'providers/botl-games-brand/logo-mark/final/botl-mark.svg'),
+                 ('palmclub', 'providers/palm-club-brand/logo-mark/final/palm-club-mark.svg')]:
     d = ROOT / 'content' / pid / 'assets/studio'
     d.mkdir(parents=True, exist_ok=True)
     (d / 'mark.svg').write_bytes((SLOTS / svg).read_bytes())
