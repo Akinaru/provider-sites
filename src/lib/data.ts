@@ -42,6 +42,7 @@ const assetsOf = (prov: string, slug: string) =>
   assetFiles.filter((f) => f.startsWith(`../../content/${prov}/assets/${slug}/`)).map((f) => f.split('/').pop()!);
 
 export const allSlots: Slot[] = Object.entries(slotFiles)
+  .filter(([, s]) => !(s as any).hidden) // "hidden": true in the slot JSON takes it off every site
   .map(([f, s]) => {
     const slug = f.split('/').pop()!.replace('.json', '');
     const prov = pid(f);

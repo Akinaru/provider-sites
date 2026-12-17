@@ -10,7 +10,7 @@ SLOTS = ROOT.parent
 sys.path.insert(0, str(SLOTS / 'aki-labs-skills/skills/aki-art-production/tools'))
 from cutlib import soft_cut  # cut by the exact background colour
 
-PROVIDER_OF = {'cocktail-mambo': 'ouja', 'cristiane-spa': 'ouja', 'angel-crush': 'hotbrownie', 'groove-bot': 'botl', 'hay-babe': 'botl'}  # every other slot is Aki Labs
+PROVIDER_OF = {'cocktail-mambo': 'ouja', 'cristiane-spa': 'ouja', 'frame-fever': 'palmclub', 'angel-crush': 'hotbrownie', 'groove-bot': 'botl', 'hay-babe': 'botl'}  # every other slot is Aki Labs
 OUT = None
 
 def save(img, dest, width, q=82):
@@ -107,6 +107,15 @@ JOBS = {
         'slide': 'provider-sites/art-source/cristiane-spa-key.png',
         'gallery': ['cristiane-spa/thumbnails/background-16x9.png', 'provider-sites/art-source/cristiane-spa-play-1.png',
                     'provider-sites/art-source/cristiane-spa-play-2.png', 'provider-sites/art-source/cristiane-spa-play-3.png'],
+    },
+    'frame-fever': {
+        # key: thumbnails/background-16x9.png + thumbnails/character.png; logo: public/art/ui/titles parts put back together;
+        # play pictures: scripts/shoot_game.mjs
+        'key': 'provider-sites/art-source/frame-fever-key.png',
+        'logo': 'provider-sites/art-source/frame-fever-logo.png',
+        'slide': 'provider-sites/art-source/frame-fever-key.png',
+        'gallery': ['provider-sites/art-source/frame-fever-play-1.png', 'provider-sites/art-source/frame-fever-play-2.png',
+                    'frame-fever/public/art/transitions/comic.webp', 'frame-fever/public/art/transitions/comic-workshop.webp'],
     },
 }
 

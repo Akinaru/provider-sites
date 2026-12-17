@@ -1,0 +1,105 @@
+{
+  "order": 1,
+  "name": "Frame Fever",
+  "tagline": "Every empty frame hides a masterpiece.",
+  "status": "dev",
+  "color": "#a3132f",
+  "genre": "Both-ways slot · museum night",
+  "summary": "A very old, very proud museum guide shows you around his gallery. Mystery frames land on the reels, open into full-reel WILD paintings and add up their multipliers.",
+  "about": [
+    "Frame Fever takes you to the great gallery of an old museum, all marble columns, velvet and gold. Its guide, tall, thin and white-moustached, has spent his life among the paintings and still marvels at every one of them.",
+    "It is a 6×5 slot where wins start from the left or from the right. “?” frames can open into WILD paintings that cover a whole reel, and the artwork inside gives the multiplier."
+  ],
+  "howToPlay": [
+    "Choose your bet and spin. The same symbol on 3 to 6 reels side by side pays, from the leftmost or the rightmost reel, in line or diagonally.",
+    "“?” frames can land on any reel. When one opens, its whole reel becomes a WILD painting worth ×2, ×3, ×5, ×10 or ×100.",
+    "When a win goes through several paintings, their multipliers are added together."
+  ],
+  "specs": {
+    "grid": "6×5",
+    "pays": "Both ways",
+    "rtp": "96.20%",
+    "maxWin": "10,000×",
+    "modes": "7"
+  },
+  "tags": [
+    "Both ways",
+    "WILD paintings",
+    "Multipliers",
+    "Mystery frames",
+    "Bonus buy"
+  ],
+  "features": [
+    {
+      "name": "Mystery frames",
+      "text": "A “?” frame lands on a reel and may open. If it does, the whole reel turns into a painting.",
+      "img": "sym/frame.webp"
+    },
+    {
+      "name": "WILD paintings",
+      "text": "Each artwork has its own multiplier, from ×2 up to ×100, and several paintings in one win add up.",
+      "img": "sym/wild.webp"
+    },
+    {
+      "name": "Wins both ways",
+      "text": "Wins run from the left and from the right, on the same row or to the row just above or below.",
+      "img": "sym/crown.webp"
+    }
+  ],
+  "bonuses": [
+    {
+      "name": "Three rooms of the museum",
+      "text": "3, 4 or 5 FS symbols open the Small Gallery (8 spins), the Grand Gallery (10 spins) or the Masterpiece Hall (12 spins), where the frames land and open more often.",
+      "img": [
+        "bonus/card-hammam.webp",
+        "bonus/card-jacuzzi.webp",
+        "bonus/card-nordic.webp"
+      ]
+    },
+    {
+      "name": "Restoration Workshop",
+      "text": "A buy-only game: pieces of a painting land on the board and fly to the easel. The multiplier climbs as the painting comes back, up to ×300 when its 9 pieces are in place.",
+      "img": [
+        "bonus/card-sauna.webp"
+      ]
+    },
+    {
+      "name": "Mystery Ticket",
+      "text": "Opens one of the rooms at random, including the Treasure Vault, 15 spins that only this ticket can give.",
+      "img": [
+        "bonus/card-treat.webp"
+      ]
+    },
+    {
+      "name": "VIP Access",
+      "text": "Bet ×1.5 and the FS symbols land more often.",
+      "img": [
+        "bonus/card-ante.webp"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Where can I play Frame Fever?",
+      "a": "Frame Fever is still in the lab. It has no release date yet."
+    },
+    {
+      "q": "What is the RTP of Frame Fever?",
+      "a": "Frame Fever is designed to return 96.20% to the player in every mode."
+    },
+    {
+      "q": "What is the maximum win?",
+      "a": "The maximum win is 10,000 times the bet."
+    },
+    {
+      "q": "Can I buy the bonus?",
+      "a": "Yes. Where bonus buys are allowed, the BONUS menu offers the three rooms, the Restoration Workshop and the Mystery Ticket, plus the VIP Access switch."
+    },
+    {
+      "q": "Can I play on mobile?",
+      "a": "Yes. The game is built for phones, tablets and desktop."
+    }
+  ],
+  "keyHasLogo": false,
+  "playUrl": ""
+}

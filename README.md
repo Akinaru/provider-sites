@@ -9,11 +9,11 @@ own provider site. Slots are sorted by `status`, then by `released` (newest firs
 
 | Provider | Folder | Domain | Slots |
 |---|---|---|---|
-| Aki Labs | `content/akilabs/` | akilabs.akinaru.fr | Kebab Babe, Astro Buddies, Carnival Snacks, Ice Cold Agent, Grumpy Mole |
+| Aki Labs | `content/akilabs/` | akilabs.akinaru.fr | Kebab Babe, Carnival Snacks, Ice Cold Agent, Grumpy Mole |
 | Ouja Games | `content/ouja/` | ouja.akinaru.fr | Cristiane Spa, Cocktail Mambo |
 | Hot Brownie Games | `content/hotbrownie/` | hotbrowniegames.akinaru.fr | Angel Crush |
 | Botl Games | `content/botl/` | botlgames.akinaru.fr | Hay Babe, Groove Bot |
-| Palm Club | `content/palmclub/` | palmclub.akinaru.fr | none yet (the home shows the mark) |
+| Palm Club | `content/palmclub/` | palmclub.akinaru.fr | Frame Fever |
 
 Release dates and states of every slot: `aki-labs-journal/fiches-de-route/` (one spreadsheet per provider). Keep each slot's `status` in line with it.
 
@@ -26,7 +26,7 @@ VideoObject, FAQPage, BreadcrumbList, Service), `sitemap-index.xml`, `robots.txt
 ## Content
 - `content/<provider>/provider.json`: name, domain, tagline, SEO description and keywords, story, values, colour.
 - `content/<provider>/slots/<slot>.json`: texts, specs, tags, features, bonus games, FAQ, status
-  (`order` 1 = newest, shown first; `live` = Out now, `soon` = Coming soon, `dev` = In the lab), `released` (date accepted by Engine, yyyy-mm-dd), `playUrl` (link to the game, optional).
+  (`order` 1 = newest, shown first; `live` = Out now, `soon` = Coming soon, `dev` = In the lab), `released` (date accepted by Engine, yyyy-mm-dd), `hidden` (true = off every site), `playUrl` (link to the game, optional).
 - `content/<provider>/assets/<slot>/`: `tile.webp` (3:4 lobby tile, used in the game grids, see *Lobby tiles*), `key.webp` (16:9 key art), `card.webp` (fallback when there is no tile), `logo.webp`, `slide.webp`
   (hero background when there is no video), `scene-N.webp` (gallery), `gameplay.mp4` + `gameplay-poster.webp`, `sym/` (symbol art) and `bonus/` (bonus art) used by `symbols`, `features[].img` and `bonuses[].img` in the slot JSON.
 - `content/<provider>/assets/studio/mark.svg`: the provider mark (white SVG, recoloured in CSS).
