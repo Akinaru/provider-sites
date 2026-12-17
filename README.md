@@ -75,7 +75,8 @@ One application per provider, all from this repository (branch `main`):
 - Contact form: messages always appear in the application logs. To receive them, add environment variables:
   `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO` (and `CONTACT_FROM`), and/or `CONTACT_WEBHOOK`
   (a Discord webhook URL).
-- Every push to `main` redeploys every provider site.
+- After a push to `main`, only Hot Brownie is known to redeploy by itself: start the deployment of the others in Coolify
+  (`akilabs`, `ouja`, `botl`, `palmclub`, `slots`, project `slot-providers`), then check the sites.
 
 ## Add a provider
 1. Copy `content/akilabs/provider.json` into `content/<new>/`, change the texts, domain, colour; add `assets/studio/mark.svg`.
