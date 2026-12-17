@@ -6,11 +6,11 @@ import GameCard from '../../components/GameCard.astro';
 import YourSlot from '../../components/YourSlot.astro';
 import WorkBanner from '../../components/WorkBanner.astro';
 import Faq from '../../components/Faq.astro';
-import { provider, slots, asset } from '../../lib/data';
+import { provider, slots, asset, RTP, RTP_STAT, MAX_WIN } from '../../lib/data';
 const steps = [
   { name: 'The story', text: 'A hero, a world and a twist. We write the concept before we write a single line of maths.' },
   { name: 'Game design', text: 'Grid, pays, features and bonus games are designed to tell the story and to feel fair.' },
-  { name: 'Maths', text: 'Paytables and bonus odds are tuned and simulated on hundreds of millions of rounds, for 96.20% RTP in every mode.' },
+  { name: 'Maths', text: `Paytables and bonus odds are tuned and simulated on hundreds of millions of rounds, for ${RTP} RTP in every mode.` },
   { name: 'Art & animation', text: 'Scenes, symbols, characters and logos, drawn and animated, then reviewed pixel by pixel in the real game.' },
   { name: 'Sound & feel', text: 'Music, sound effects, win celebrations and transitions that make each spin feel alive.' },
   { name: 'Testing & release', text: 'Automated checks, real-phone testing and a full review before the game ships to the casinos.' },
@@ -54,8 +54,8 @@ const about = { '@context': 'https://schema.org', '@type': 'AboutPage', name: `A
 
   <section class="wrap nums">
     <div class="rv"><b>{slots.length}</b><span>{slots.length === 1 ? 'slot' : 'slots'} in our catalogue</span></div>
-    <div class="rv"><b>96.20%</b><span>RTP in every mode</span></div>
-    <div class="rv"><b>5,000×</b><span>max win</span></div>
+    <div class="rv"><b>{RTP_STAT}</b><span>RTP in every mode</span></div>
+    <div class="rv"><b>{MAX_WIN}</b><span>max win</span></div>
     <div class="rv"><b>100%</b><span>made in-house</span></div>
   </section>
 

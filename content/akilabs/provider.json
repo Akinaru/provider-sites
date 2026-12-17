@@ -23,7 +23,7 @@
   "story": [
     "Aki Labs was born from a simple idea: a slot should be remembered for its characters, not only for its paytable. A grumpy mole guarding his mine, a penguin spy on the Riviera, a funfair guard dog with a flashlight: each of our games starts as a little story, and everything else is built to serve it.",
     "We are a small, independent team that handles the whole chain in-house: game design, mathematics, illustration, animation, sound, front-end development and certification. That is what lets us keep one clear art direction from the first sketch to the last win animation.",
-    "Our slots run on Stake Engine. They are made for phones first, play smoothly on desktop, and every mode returns 96.20% to the player. Each game is tested on hundreds of millions of simulated rounds before it reaches a casino."
+    "Our slots run on Stake Engine. They are made for phones first, play smoothly on desktop, and every mode returns at least 96% to the player. Each game is tested on hundreds of millions of simulated rounds before it reaches a casino."
   ],
   "values": [
     {
@@ -36,7 +36,7 @@
     },
     {
       "name": "Honest maths",
-      "text": "Clear rules, 96.20% RTP in every mode, and simulations on hundreds of millions of rounds before release."
+      "text": "Clear rules, at least 96% RTP in every mode, and simulations on hundreds of millions of rounds before release."
     },
     {
       "name": "Made for phones",

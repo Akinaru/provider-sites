@@ -1,8 +1,9 @@
 {
-  "order": 1,
+  "order": 2,
   "name": "Cocktail Mambo",
   "tagline": "Happy hour never ends.",
   "status": "live",
+  "released": "2026-12-09",
   "color": "#f29d1a",
   "genre": "Cascading slot · tropical bar",
   "summary": "A beachside tiki bar, Leilani behind the counter and a cocktail menu where every drink is a bonus.",

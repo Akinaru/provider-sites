@@ -1,14 +1,18 @@
 # Provider sites
 
 One website per slot provider (Aki Labs, Ouja Games, …). Same code and same art direction for every provider;
-only the content changes. Each site only talks about its own provider: no link to or mention of the others.
+only the content changes. Each site only talks about its own games; the footer links to the other studios.
+
+One more site, the **hub** `slots.akinaru.fr` (`PROVIDER=slots`, pages in `hub/`), lists every slot of every provider with its
+thumbnail. It reads the same `content/` folder: a new slot JSON + tile is enough to appear there. Cards open the slot on its
+own provider site. Slots are sorted by `status`, then by `released` (newest first). No Engine tile yet: `hub-tile.webp` (hub only).
 
 | Provider | Folder | Domain | Slots |
 |---|---|---|---|
 | Aki Labs | `content/akilabs/` | akilabs.akinaru.fr | Kebab Babe, Astro Buddies, Carnival Snacks, Ice Cold Agent, Grumpy Mole |
-| Ouja Games | `content/ouja/` | ouja.akinaru.fr | Cocktail Mambo |
+| Ouja Games | `content/ouja/` | ouja.akinaru.fr | Cristiane Spa, Cocktail Mambo |
 | Hot Brownie Games | `content/hotbrownie/` | hotbrowniegames.akinaru.fr | Angel Crush |
-| Botl Games | `content/botl/` | botlgames.akinaru.fr | Groove Bot, Hay Babe |
+| Botl Games | `content/botl/` | botlgames.akinaru.fr | Hay Babe, Groove Bot |
 | Palm Club | `content/palmclub/` | palmclub.akinaru.fr | none yet (the home shows the mark) |
 
 Release dates and states of every slot: `aki-labs-journal/fiches-de-route/` (one spreadsheet per provider). Keep each slot's `status` in line with it.
@@ -22,7 +26,7 @@ VideoObject, FAQPage, BreadcrumbList, Service), `sitemap-index.xml`, `robots.txt
 ## Content
 - `content/<provider>/provider.json`: name, domain, tagline, SEO description and keywords, story, values, colour.
 - `content/<provider>/slots/<slot>.json`: texts, specs, tags, features, bonus games, FAQ, status
-  (`order` 1 = newest, shown first; `live` = Out now, `soon` = Coming soon, `dev` = In the lab), `playUrl` (link to the game, optional).
+  (`order` 1 = newest, shown first; `live` = Out now, `soon` = Coming soon, `dev` = In the lab), `released` (date accepted by Engine, yyyy-mm-dd), `playUrl` (link to the game, optional).
 - `content/<provider>/assets/<slot>/`: `tile.webp` (3:4 lobby tile, used in the game grids, see *Lobby tiles*), `key.webp` (16:9 key art), `card.webp` (fallback when there is no tile), `logo.webp`, `slide.webp`
   (hero background when there is no video), `scene-N.webp` (gallery), `gameplay.mp4` + `gameplay-poster.webp`, `sym/` (symbol art) and `bonus/` (bonus art) used by `symbols`, `features[].img` and `bonuses[].img` in the slot JSON.
 - `content/<provider>/assets/studio/mark.svg`: the provider mark (white SVG, recoloured in CSS).
@@ -58,13 +62,14 @@ PROVIDER=ouja npm run dev           # Ouja Games
 PROVIDER=hotbrownie npm run dev     # Hot Brownie Games
 PROVIDER=botl npm run dev           # Botl Games
 PROVIDER=palmclub npm run dev       # Palm Club
+PROVIDER=slots npm run dev          # the hub, slots.akinaru.fr
 npm run build && npm run serve      # production build + server with the form, http://127.0.0.1:4331
 ```
 
 ## Coolify
 One application per provider, all from this repository (branch `main`):
 - Build pack: Dockerfile. Port 80.
-- Build argument: `PROVIDER=akilabs` (or `ouja`, `hotbrownie`, `botl`, `palmclub`).
+- Build argument: `PROVIDER=akilabs` (or `ouja`, `hotbrownie`, `botl`, `palmclub`, `slots` for the hub).
 - Domain: `https://akilabs.akinaru.fr` (or `https://ouja.akinaru.fr`, `https://hotbrowniegames.akinaru.fr`, `https://botlgames.akinaru.fr`, `https://palmclub.akinaru.fr`). DNS: an `A` record per sub-domain
   (or a `*.akinaru.fr` wildcard) to the Coolify server.
 - Contact form: messages always appear in the application logs. To receive them, add environment variables:
@@ -75,5 +80,7 @@ One application per provider, all from this repository (branch `main`):
 ## Add a provider
 1. Copy `content/akilabs/provider.json` into `content/<new>/`, change the texts, domain, colour; add `assets/studio/mark.svg`.
 2. Add a Coolify application (build argument `PROVIDER=<new>`, domain `https://<new>.akinaru.fr`).
+
+Style rule (owner, 2026-12-17): cards are flat. No shadow and no bottom line on them.
 
 Fonts: Archivo Black and Bricolage Grotesque, both under the SIL Open Font License.

@@ -6,7 +6,7 @@ import GameCard from '../components/GameCard.astro';
 import YourSlot from '../components/YourSlot.astro';
 import WorkBanner from '../components/WorkBanner.astro';
 import Faq from '../components/Faq.astro';
-import { provider, slots, asset, STATUS, SPEC_LABELS } from '../lib/data';
+import { provider, slots, asset, STATUS, SPEC_LABELS, RTP, RTP_STAT, MAX_WIN } from '../lib/data';
 
 const slides = slots.filter((s) => s.status !== 'dev' && (s.video || s.slide)).map((s) => ({
   slot: s, video: s.video ? asset(s.slug, s.video) : null,
@@ -21,7 +21,7 @@ const faq = [
   { q: `What is ${provider.name}?`, a: provider.about },
   { q: `Which slots has ${provider.name} made?`, a: slots.length ? `${provider.name} has made ${listText}. ${live.length ? `${live.length} ${live.length === 1 ? 'is' : 'are'} out now` : 'The first releases are coming soon'}${slots.length > live.length ? `, ${slots.length - live.length} coming soon` : ''}.` : 'The first slots are in preparation and will be released soon.' },
   { q: `Where can I play ${provider.name} slots?`, a: `${provider.name} slots are released on ${provider.platform} and can be played in the casinos that offer ${provider.platform} games, on phone, tablet and desktop.` },
-  { q: `What is the RTP of ${provider.name} slots?`, a: 'Every mode of every game, bonus buys included, returns 96.20% to the player. The maths are tested on hundreds of millions of simulated rounds before release.' },
+  { q: `What is the RTP of ${provider.name} slots?`, a: `Every mode of every game, bonus buys included, returns ${RTP} to the player. The maths are tested on hundreds of millions of simulated rounds before release.` },
   { q: `Can ${provider.name} build a slot for my casino or brand?`, a: `Yes. The ${provider.name} team designs and builds complete custom slots: game design, maths, art, animation, sound and front-end. Tell us about your project on the contact page.` },
 ];
 const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: `${provider.name} slots`, itemListElement: slots.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/games/${s.slug}/`, Astro.site).href, name: s.name })) };
@@ -93,8 +93,8 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
     </div>
     <div class="nums">
       <div class="rv"><b>{slots.length}</b><span>{slots.length === 1 ? 'slot' : 'slots'} in the catalogue</span></div>
-      <div class="rv"><b>96.20%</b><span>RTP in every mode</span></div>
-      <div class="rv"><b>5,000×</b><span>max win</span></div>
+      <div class="rv"><b>{RTP_STAT}</b><span>RTP in every mode</span></div>
+      <div class="rv"><b>{MAX_WIN}</b><span>max win</span></div>
       <div class="rv"><b>100%</b><span>made in-house</span></div>
     </div>
   </section>
@@ -147,7 +147,7 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
   @media (max-width: 700px) {
     }
 
-  .bar { margin-top: 14px; background: var(--paper); border-radius: var(--r); padding: 14px 14px 14px 26px; display: flex; align-items: center; gap: 36px; box-shadow: 0 1px 0 var(--line); }
+  .bar { margin-top: 14px; background: var(--paper); border-radius: var(--r); padding: 14px 14px 14px 26px; display: flex; align-items: center; gap: 36px; }
   .bar nav { display: flex; gap: 28px; font-family: var(--display); font-size: 15px; color: var(--muted); }
   .bar nav a:hover { color: var(--ink); }
   .bar .right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
@@ -158,7 +158,7 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
   .intro em { font-style: normal; color: var(--accent); }
   .intro .lead { margin-top: 26px; }
 
-  .feat { display: grid; grid-template-columns: 2.1fr 1fr; align-items: center; background: var(--paper); border-radius: var(--r); overflow: hidden; box-shadow: 0 1px 0 var(--line); }
+  .feat { display: grid; grid-template-columns: 2.1fr 1fr; align-items: center; background: var(--paper); border-radius: var(--r); overflow: hidden; }
   .fpic { position: relative; aspect-ratio: 16 / 9; align-self: stretch; width: 100%; background: var(--tone); overflow: hidden; }
   .fpic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.8,.2,1); }
   .fpic .flogo { inset: auto 0 6% 0; height: auto; width: 55%; margin: auto; object-fit: contain; }
@@ -184,7 +184,7 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
   .about { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
   .about p { font-size: 20px; color: var(--muted); max-width: 34em; }
   .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .nums div { background: var(--paper); border-radius: var(--r); padding: 26px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 0 var(--line); }
+  .nums div { background: var(--paper); border-radius: var(--r); padding: 26px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between; }
   .nums b { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.4vw, 50px); color: var(--accent); line-height: 1; }
   .nums span { color: var(--muted); font-weight: 650; }
   @media (max-width: 900px) { .studio { grid-template-columns: 1fr; } }

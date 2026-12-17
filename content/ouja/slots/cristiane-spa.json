@@ -1,0 +1,217 @@
+{
+  "order": 1,
+  "name": "Cristiane Spa",
+  "tagline": "She ordered everything on the treatment menu.",
+  "status": "live",
+  "released": "2026-12-16",
+  "color": "#d81f3f",
+  "genre": "Ways slot · mountain spa",
+  "summary": "Cristiane, the queen of a snowy open-air spa, orders the most expensive treatments and shares her luck. Duck WILDs multiply each other, steam puffs drop new ones, and in the free spins the ducks swim across the board.",
+  "about": [
+    "Cristiane Spa takes you to open-air thermal baths at the foot of the snowy mountains: a steaming pool, a wooden chalet and deckchairs in the snow. Cristiane is its wealthiest guest, and she has the whole treatment menu brought to her.",
+    "It is a 5×4 slot with 1024 ways to win. Duck WILDs carry ×2, ×3 or ×5 and multiply each other; in the free spins they stay on the board and swim to the left, growing at every step."
+  ],
+  "howToPlay": [
+    "Choose your bet and spin. Same symbols on adjacent reels from the left pay, on 3, 4 or 5 reels: 1024 ways, no paylines.",
+    "Duck WILDs land on reels 2 to 5 with ×2, ×3 or ×5. When a win goes through several ducks, their multipliers are multiplied together.",
+    "At any spin, 1 to 3 puffs of steam can drift over the board. Every cell they touch turns into a duck WILD."
+  ],
+  "specs": {
+    "grid": "5×4",
+    "pays": "1024 ways",
+    "rtp": "96.20%",
+    "maxWin": "10,000×",
+    "modes": "7"
+  },
+  "tags": [
+    "1024 ways",
+    "Duck WILDs",
+    "Multipliers",
+    "Walking WILDs",
+    "Bonus buy"
+  ],
+  "features": [
+    {
+      "name": "Duck WILDs",
+      "text": "Ducks land with ×2, ×3 or ×5, and several ducks in one win multiply each other.",
+      "img": "feat/feat-0.webp"
+    },
+    {
+      "name": "Steam Puffs",
+      "text": "1 to 3 puffs of steam drift over the reels at random: every cell they touch becomes a duck WILD.",
+      "img": "feat/feat-1.webp"
+    },
+    {
+      "name": "Walking WILDs",
+      "text": "In the free spins, every duck stays, moves one reel to the left before each spin and grows on the way. On reel 1 it stops until the end, and the ducks that reach it join it.",
+      "img": "feat/feat-2.webp"
+    }
+  ],
+  "bonuses": [
+    {
+      "name": "Hammam, Jacuzzi and Nordic Bath",
+      "text": "3, 4 or 5 FS symbols open Hammam (8 spins), Jacuzzi (11 spins, new WILDs ×3 or more) or Nordic Bath (13 spins, WILDs +2 per step). 3 FS during the bonus: +4 spins.",
+      "img": [
+        "bonus/card-hammam.webp",
+        "bonus/card-jacuzzi.webp",
+        "bonus/card-nordic.webp"
+      ]
+    },
+    {
+      "name": "Sauna",
+      "text": "A buy-only respin game around a giant 2×2 duck WILD. Every winning respin raises the thermometer one step, from ×1 up to ×20, and gives back the 5 respins.",
+      "img": [
+        "bonus/card-sauna.webp"
+      ]
+    },
+    {
+      "name": "Surprise Treatment",
+      "text": "The mystery buy: the spa picks one of the free-spin bonuses at random, including Summit, 15 spins that only the Surprise Treatment can give.",
+      "img": [
+        "bonus/card-treat.webp"
+      ]
+    },
+    {
+      "name": "VIP Access",
+      "text": "Bet ×1.5 and the FS symbols land more often.",
+      "img": [
+        "bonus/card-ante.webp"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Where can I play Cristiane Spa?",
+      "a": "Cristiane Spa is out now on Stake Engine casinos."
+    },
+    {
+      "q": "What is the RTP of Cristiane Spa?",
+      "a": "Cristiane Spa is tuned to 96.20% in every mode."
+    },
+    {
+      "q": "What is the maximum win?",
+      "a": "The maximum win is 10,000 times the bet."
+    },
+    {
+      "q": "How do the walking WILDs work?",
+      "a": "In the free spins every duck WILD stays on the board. Before each spin it moves one reel to the left and its multiplier grows, up to ×100. On reel 1 it stops until the end of the bonus, and the ducks that reach it add their multipliers to it."
+    },
+    {
+      "q": "Can I buy the bonus?",
+      "a": "Yes. Where bonus buys are allowed, the BONUS menu offers Hammam, Jacuzzi, Nordic Bath, Sauna and the Surprise Treatment, plus the VIP Access switch."
+    },
+    {
+      "q": "Can I play on mobile?",
+      "a": "Yes. The game is built for phones, tablets and desktop."
+    }
+  ],
+  "keyHasLogo": false,
+  "playUrl": "",
+  "symbols": {
+    "tiers": [
+      "3",
+      "4",
+      "5"
+    ],
+    "note": "Pays per way for the same symbol on 3, 4 or 5 adjacent reels from the left, shown as a multiple of the total bet. Duck WILDs multiply the ways they are on.",
+    "pays": [
+      {
+        "img": "sym/champagne.webp",
+        "name": "Champagne",
+        "values": [
+          "×0.5",
+          "×2.5",
+          "×10"
+        ]
+      },
+      {
+        "img": "sym/oil.webp",
+        "name": "Massage oil",
+        "values": [
+          "×0.4",
+          "×1.5",
+          "×6"
+        ]
+      },
+      {
+        "img": "sym/sunglasses.webp",
+        "name": "Star sunglasses",
+        "values": [
+          "×0.3",
+          "×1",
+          "×5"
+        ]
+      },
+      {
+        "img": "sym/slides.webp",
+        "name": "Spa slides",
+        "values": [
+          "×0.2",
+          "×0.8",
+          "×3"
+        ]
+      },
+      {
+        "img": "sym/lotus.webp",
+        "name": "Lotus",
+        "values": [
+          "×0.1",
+          "×0.4",
+          "×1.5"
+        ]
+      },
+      {
+        "img": "sym/candle.webp",
+        "name": "Scented candle",
+        "values": [
+          "×0.1",
+          "×0.3",
+          "×1.2"
+        ]
+      },
+      {
+        "img": "sym/soap.webp",
+        "name": "Soap",
+        "values": [
+          "×0.1",
+          "×0.3",
+          "×1"
+        ]
+      },
+      {
+        "img": "sym/pinecone.webp",
+        "name": "Pine cone",
+        "values": [
+          "×0.1",
+          "×0.2",
+          "×0.7"
+        ]
+      },
+      {
+        "img": "sym/cucumber.webp",
+        "name": "Cucumber",
+        "values": [
+          "×0.1",
+          "×0.2",
+          "×0.6"
+        ]
+      }
+    ],
+    "special": [
+      {
+        "img": [
+          "sym/wild.webp"
+        ],
+        "name": "Duck WILD",
+        "text": "Lands on reels 2 to 5 with ×2, ×3 or ×5 and replaces every paying symbol. Several ducks in one win multiply each other."
+      },
+      {
+        "img": [
+          "sym/scatter.webp"
+        ],
+        "name": "FS",
+        "text": "3, 4 or 5 anywhere start the free spins: Hammam, Jacuzzi or Nordic Bath."
+      }
+    ]
+  }
+}

@@ -1,16 +1,18 @@
 ---
 import Icon from './Icon.astro';
+import { isHub } from '../lib/data';
 const path = Astro.url.pathname;
 const { alwaysOn = false } = Astro.props;
 ---
 <nav class:list={['float', alwaysOn && 'show']} aria-label="Main">
   <div class="group">
     <a href="/" class:list={['item', path === '/' && 'cur']}><Icon name="home" /> <span>Home</span></a>
+    {isHub ? <a href="/#games" class="item"><Icon name="grid" /> <span>Slots</span></a> : <>
     <a href="/studio/" class:list={['item', path.startsWith('/studio') && 'cur']}><Icon name="flask" /> <span>Studio</span></a>
     <a href="/games/" class:list={['item', path.startsWith('/games') && 'cur']}><Icon name="grid" /> <span>Games</span></a>
-    <a href="/work-with-us/" class:list={['item', path.startsWith('/work-with-us') && 'cur']}><Icon name="spark" /> <span>Work with us</span></a>
+    <a href="/work-with-us/" class:list={['item', path.startsWith('/work-with-us') && 'cur']}><Icon name="spark" /> <span>Work with us</span></a></>}
   </div>
-  <a href="/contact/" class="cta">Contact <Icon name="arrow" /></a>
+  {isHub ? <a href="/#studios" class="cta">Studios <Icon name="arrow" /></a> : <a href="/contact/" class="cta">Contact <Icon name="arrow" /></a>}
 </nav>
 <style>
   .float { position: fixed; left: 50%; bottom: 22px; z-index: 50; display: flex; gap: 10px;

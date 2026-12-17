@@ -1,6 +1,6 @@
 ---
 import Brand from './Brand.astro';
-import { provider, slots, siblings, siteUrl } from '../lib/data';
+import { provider, slots, siblings, siteUrl, isHub } from '../lib/data';
 ---
 <footer class="page">
   <div class="foot">
@@ -11,20 +11,20 @@ import { provider, slots, siblings, siteUrl } from '../lib/data';
         <p class="desc">{provider.description}</p>
       </div>
       <div class="cols">
-        <div><h4>Games</h4>{slots.map((s) => <a href={`/games/${s.slug}/`}>{s.name}</a>)}<a href="/games/">All games</a></div>
-        <div><h4>Studio</h4><a href="/studio/">About {provider.name}</a><a href="/work-with-us/">Work with us</a><a href="/contact/">Contact</a><a href="/responsible-gaming/">Responsible gaming</a></div>
-        {siblings.length > 0 && <div><h4>Our studios</h4>{siblings.map((p) => <a href={siteUrl(p)}>{p.name}</a>)}</div>}
+        {!isHub && <div><h4>Games</h4>{slots.map((s) => <a href={`/games/${s.slug}/`}>{s.name}</a>)}<a href="/games/">All games</a></div>}
+        {!isHub && <div><h4>Studio</h4><a href="/studio/">About {provider.name}</a><a href="/work-with-us/">Work with us</a><a href="/contact/">Contact</a><a href="/responsible-gaming/">Responsible gaming</a></div>}
+        {siblings.length > 0 && <div><h4>{isHub ? 'The studios' : 'Our studios'}</h4>{siblings.map((p) => <a href={siteUrl(p)}>{p.name}</a>)}</div>}
       </div>
     </div>
     <div class="legal">
       <span class="age">18+</span>
-      <p>Our games are for adults only. Please play responsibly. Gambling can be addictive: set limits and seek help if it stops being fun. <a href="/responsible-gaming/">Learn more</a>.</p>
+      <p>Our games are for adults only. Please play responsibly. Gambling can be addictive: set limits and seek help if it stops being fun.{!isHub && <> <a href="/responsible-gaming/">Learn more</a>.</>}</p>
       <div class="end">
         <button class="theme" type="button" aria-label="Switch dark / light mode" title="Dark / light mode">
           <span class="opt sun" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span>
           <span class="opt moon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>
         </button>
-      <p class="copy">© {new Date().getFullYear()} {provider.name} · Built on {provider.platform}</p>
+      <p class="copy">© {new Date().getFullYear()} {provider.name} · {isHub ? 'Released on' : 'Built on'} {provider.platform}</p>
       </div>
     </div>
   </div>

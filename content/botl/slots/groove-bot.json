@@ -1,8 +1,8 @@
 {
-  "order": 1,
+  "order": 2,
   "name": "Groove Bot",
   "tagline": "The factory went quiet. The robot didn’t.",
-  "status": "soon",
+  "status": "dev",
   "color": "#1aa89c",
   "genre": "Cluster slot · robot band",
   "summary": "In an abandoned vinyl factory, a happy robot built from its old machines plays every night the music a big record label tried to silence. Fill the VU meters to start the Remix, the Drop and records up to ×10.",
@@ -81,7 +81,7 @@
   "faq": [
     {
       "q": "When is Groove Bot released?",
-      "a": "Groove Bot is coming soon to Stake Engine casinos."
+      "a": "Groove Bot is still in the lab. It has no release date yet."
     },
     {
       "q": "What is the RTP of Groove Bot?",

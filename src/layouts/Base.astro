@@ -2,11 +2,11 @@
 import '../styles/global.css';
 import FloatNav from '../components/FloatNav.astro';
 import Footer from '../components/Footer.astro';
-import { provider, siteUrl, slots } from '../lib/data';
+import { provider, siteUrl, slots, isHub } from '../lib/data';
 
 type Crumb = { name: string; path: string };
 const { title, description = provider.description, image, navAlwaysOn = false, jsonld = [], crumbs = [] as Crumb[], ogType = 'website' } = Astro.props;
-const full = title ? `${title} | ${provider.name}` : `${provider.name}: ${provider.tagline} | Slot game studio`;
+const full = title ? `${title} | ${provider.name}` : `${provider.name}: ${provider.tagline} | ${isHub ? 'Slot catalogue' : 'Slot game studio'}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fallback = slots[0] ? `/assets/${slots[0].slug}/key.webp` : `/studios/${provider.id}.svg`;
 const ogImage = new URL(image ?? fallback, Astro.site).href;
