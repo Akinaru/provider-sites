@@ -4,13 +4,12 @@ import Base from '../../src/layouts/Base.astro';
 import Brand from '../../src/components/Brand.astro';
 import Icon from '../../src/components/Icon.astro';
 import GameCard from '../../src/components/GameCard.astro';
-import { slots, providers, slotsOf, siteUrl, asset, STATUS, MAX_WIN, type Slot } from '../../src/lib/data';
+import { slots, providers, slotsOf, siteUrl, asset, MAX_WIN, type Slot } from '../../src/lib/data';
 
 const studio = (s: Slot) => providers.find((p) => p.id === s.provider)!;
 const page = (s: Slot) => `${siteUrl(studio(s))}/games/${s.slug}/`;
 const live = slots.filter((s) => s.status === 'live');
-const states = (Object.keys(STATUS) as (keyof typeof STATUS)[]).filter((k) => slots.some((s) => s.status === k));
-const makers = providers.filter((p) => slotsOf(p.id).length);
+const latest = slots.slice(0, 10);
 // hero wall: three rows of thumbnails, each starting on another slot
 const rows = [0, 3, 6].map((n) => [...slots.slice(n), ...slots.slice(0, n)]);
 const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'All the slots', itemListElement: slots.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: page(s), name: s.name })) };
@@ -28,31 +27,23 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
       <div class="veil" />
       <div class="ttl">
         <h1 class="h-xl">All the slots</h1>
-        <p>{slots.length} slots, {providers.length} studios, one page.</p>
+        <p>{slots.length} slots, {providers.length} studios, one place.</p>
       </div>
     </section>
     <header class="bar">
       <Brand size={34} />
-      <nav aria-label="Sections"><a href="#games">Slots</a><a href="#studios">Studios</a></nav>
-      <a class="btn" href="#games">See <span>the slots</span> <Icon name="arrow" /></a>
+      <nav aria-label="Sections"><a href="/slots/">All the slots</a><a href="#studios">Studios</a></nav>
+      <a class="btn" href="/slots/">See <span>the slots</span> <Icon name="arrow" /></a>
     </header>
   </div>
 
   <section class="wrap games" id="games">
     <div class="head center">
-      <h2 class="h-xl rv">The slots</h2>
-      <p class="lead rv">Newest first. Open a slot to see its features, its bonus games and its maths.</p>
-      <div class="filters" data-k="status">
-        <button class="chip on" data-f="all" aria-pressed="true">All · {slots.length}</button>
-        {states.map((k) => <button class="chip" data-f={k} aria-pressed="false">{STATUS[k]} · {slots.filter((s) => s.status === k).length}</button>)}
-      </div>
-      <div class="filters" data-k="studio">
-        <button class="chip on" data-f="all" aria-pressed="true">All studios</button>
-        {makers.map((p) => <button class="chip" data-f={p.id} aria-pressed="false">{p.name}</button>)}
-      </div>
+      <h2 class="h-xl rv">Latest slots</h2>
+      <p class="lead rv">The newest games from every studio.</p>
     </div>
-    <div class="grid">{slots.map((s) => <GameCard slot={s} href={page(s)} by={studio(s).name} pic={s.hubTile} />)}</div>
-    <p class="none" hidden>No slot here yet.</p>
+    <div class="grid">{latest.map((s) => <GameCard slot={s} href={page(s)} by={studio(s)} pic={s.hubTile} />)}</div>
+    <div class="center more rv"><a class="btn accent" href="/slots/">All the slots <Icon name="arrow" /></a></div>
   </section>
 
   <section class="wrap nums">
@@ -76,23 +67,6 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
   </section>
 </Base>
 
-<script>
-  const pick: Record<string, string> = { status: 'all', studio: 'all' };
-  const cards = [...document.querySelectorAll<HTMLElement>('.grid .card')];
-  document.querySelectorAll<HTMLElement>('.filters').forEach((g) => g.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (!b) return;
-    pick[g.dataset.k!] = b.dataset.f!;
-    g.querySelectorAll('button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
-    let n = 0;
-    cards.forEach((c) => {
-      const ok = ['status', 'studio'].every((k) => pick[k] === 'all' || c.dataset[k] === pick[k]);
-      c.style.display = ok ? '' : 'none'; if (ok) { n++; c.classList.add('in'); }
-    });
-    document.querySelector<HTMLElement>('.none')!.hidden = n > 0;
-  }));
-</script>
-
 <style>
   .hero { position: relative; height: max(520px, calc(100svh - 150px)); border-radius: var(--r); overflow: hidden; background: var(--night); }
   .wall { position: absolute; inset: -14% -6%; display: flex; flex-direction: column; justify-content: center; gap: 18px; transform: rotate(-7deg); }
@@ -111,26 +85,24 @@ const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 
   .bar .btn { margin-left: auto; white-space: nowrap; gap: .35em; }
   @media (max-width: 760px) { .bar { padding-left: 18px; gap: 12px; } .bar nav { display: none; } .bar .btn { padding: 14px 16px; font-size: 13px; } .bar .btn span { display: none; } }
 
-  .games { padding-top: clamp(80px, 10vw, 150px); scroll-margin-top: 0; }
-  .head { margin-bottom: clamp(40px, 5vw, 70px); }
-  .head .lead { margin: 14px 0 30px; }
-  .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
-  .filters .chip { font-size: 14px; padding: 9px 14px; border-radius: 10px; cursor: pointer; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 236px)); justify-content: center; gap: 48px 28px; }
-  @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 36px 16px; } }
-  .none { text-align: center; color: var(--muted); font-size: 20px; }
+  .games { padding-top: clamp(56px, 6.5vw, 96px); }
+  .head { margin-bottom: clamp(28px, 3.4vw, 48px); }
+  .head .lead { margin-top: 10px; }
+  .more { margin-top: 44px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 236px)); justify-content: center; gap: 36px 28px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 26px 16px; } }
 
-  .nums { padding-top: clamp(90px, 10vw, 150px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .nums div { background: var(--paper); border-radius: var(--r); padding: 26px; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; }
+  .nums { padding-top: clamp(60px, 7vw, 100px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .nums div { background: var(--paper); border-radius: var(--r); padding: 26px; min-height: 128px; display: flex; flex-direction: column; justify-content: space-between; }
   .nums b { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.4vw, 50px); color: var(--accent); line-height: 1; }
   .nums span { color: var(--muted); font-weight: 650; }
   @media (max-width: 820px) { .nums { grid-template-columns: 1fr 1fr; } }
 
-  .studios { padding: clamp(90px, 10vw, 150px) 0 clamp(70px, 8vw, 120px); }
-  .sgrid { margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  .studio { background: var(--paper); border-radius: var(--r); padding: 14px 14px 24px; }
+  .studios { padding: clamp(60px, 7vw, 100px) 0 clamp(56px, 6vw, 90px); }
+  .sgrid { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .studio { background: var(--paper); border-radius: var(--r); padding: 14px 14px 18px; }
   .mk { display: grid; place-items: center; height: 130px; border-radius: 16px; background: var(--c); color: var(--ci); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .studio:hover .mk { transform: scale(1.02); }
-  .studio h3 { margin: 18px 10px 4px; font-weight: 800; font-size: 20px; text-transform: uppercase; }
-  .studio p { margin: 0 10px; color: var(--muted); font-size: 15px; }
+  .studio h3 { margin: 14px 8px 2px; line-height: 1.15; font-weight: 800; font-size: 20px; text-transform: uppercase; }
+  .studio p { margin: 0 8px; color: var(--muted); font-size: 15px; line-height: 1.35; }
 </style>

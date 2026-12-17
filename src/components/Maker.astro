@@ -1,0 +1,11 @@
+---
+// A provider's name with its logo on the left: same colour and same size as the text around it.
+import type { Provider } from '../lib/data';
+const { p } = Astro.props as { p: Provider };
+const url = `url(/studios/${p.id}.svg)`;
+---
+<span class="maker"><i style={`-webkit-mask-image:${url};mask-image:${url}`} aria-hidden="true" />{p.name}</span>
+<style>
+  .maker { display: inline-flex; align-items: center; gap: .4em; vertical-align: top; }
+  i { width: 1.15em; height: 1.15em; flex: none; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+</style>

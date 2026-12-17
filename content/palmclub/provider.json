@@ -44,8 +44,8 @@
       "text": "Portrait and landscape layouts, light loading and smooth animations on any device."
     }
   ],
-  "color": "#c8a45c",
-  "colorInk": "#15110a",
+  "color": "#1673d6",
+  "colorInk": "#ffffff",
   "mark": "studio/mark.svg",
   "platform": "Stake Engine",
   "email": "",

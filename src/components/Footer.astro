@@ -1,5 +1,6 @@
 ---
 import Brand from './Brand.astro';
+import Maker from './Maker.astro';
 import { provider, slots, siblings, siteUrl, isHub } from '../lib/data';
 ---
 <footer class="page">
@@ -11,9 +12,10 @@ import { provider, slots, siblings, siteUrl, isHub } from '../lib/data';
         <p class="desc">{provider.description}</p>
       </div>
       <div class="cols">
+        {isHub && <div><h4>Slots</h4><a href="/">Latest slots</a><a href="/slots/">All the slots</a></div>}
         {!isHub && <div><h4>Games</h4>{slots.map((s) => <a href={`/games/${s.slug}/`}>{s.name}</a>)}<a href="/games/">All games</a></div>}
         {!isHub && <div><h4>Studio</h4><a href="/studio/">About {provider.name}</a><a href="/work-with-us/">Work with us</a><a href="/contact/">Contact</a><a href="/responsible-gaming/">Responsible gaming</a></div>}
-        {siblings.length > 0 && <div><h4>{isHub ? 'The studios' : 'Our studios'}</h4>{siblings.map((p) => <a href={siteUrl(p)}>{p.name}</a>)}</div>}
+        {siblings.length > 0 && <div><h4>{isHub ? 'The studios' : 'Our studios'}</h4>{siblings.map((p) => <a href={siteUrl(p)}><Maker p={p} /></a>)}</div>}
       </div>
     </div>
     <div class="legal">

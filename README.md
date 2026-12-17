@@ -4,7 +4,7 @@ One website per slot provider (Aki Labs, Ouja Games, …). Same code and same ar
 only the content changes. Each site only talks about its own games; the footer links to the other studios.
 
 One more site, the **hub** `slots.akinaru.fr` (`PROVIDER=slots`, pages in `hub/`), lists every slot of every provider with its
-thumbnail. It reads the same `content/` folder: a new slot JSON + tile is enough to appear there. Cards open the slot on its
+thumbnail: the 10 latest on the home page, the full list on `/slots/` (no filters, owner 2026-12-17). It reads the same `content/` folder: a new slot JSON + tile is enough to appear there. Cards open the slot on its
 own provider site. Slots are sorted by `status`, then by `released` (newest first). No Engine tile yet: `hub-tile.webp` (hub only).
 
 | Provider | Folder | Domain | Slots |
