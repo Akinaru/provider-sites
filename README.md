@@ -75,13 +75,13 @@ One application per provider, all from this repository (branch `main`):
 - Contact form: messages always appear in the application logs. To receive them, add environment variables:
   `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO` (and `CONTACT_FROM`), and/or `CONTACT_WEBHOOK`
   (a Discord webhook URL).
-- After a push to `main`, only Hot Brownie is known to redeploy by itself: start the deployment of the others in Coolify
-  (`akilabs`, `ouja`, `botl`, `palmclub`, `slots`, project `slot-providers`), then check the sites.
+- After a push to `main`, `hotbrownie`, `botl`, `palmclub` and `slots` redeploy by themselves. Start `akilabs` and `ouja` by hand
+  in Coolify (project `slot-providers`), then check the sites.
 
 ## Add a provider
 1. Copy `content/akilabs/provider.json` into `content/<new>/`, change the texts, domain, colour; add `assets/studio/mark.svg`.
 2. Add a Coolify application (build argument `PROVIDER=<new>`, domain `https://<new>.akinaru.fr`).
 
-Style rule (owner, 2026-12-17): cards are flat. No shadow and no bottom line on them.
+Style rule (owner, 2026-12-17): cards are flat. No shadow and no bottom line on them. No "Out now" badge on the thumbnails (only "Coming soon" / "In the lab").
 
 Fonts: Archivo Black and Bricolage Grotesque, both under the SIL Open Font License.

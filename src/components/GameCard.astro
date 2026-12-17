@@ -13,7 +13,7 @@ const extra = slot.tags.length > 3 ? slot.tags.length - 3 : 0;
           <img src={asset(slot.slug, 'card.webp')} alt={slot.name} loading="lazy" width="960" height="540" />
           {!slot.keyHasLogo && slot.hasLogo && <img class="logo" src={asset(slot.slug, 'logo.webp')} alt="" loading="lazy" />}
         </>}
-    <span class="st">{STATUS[slot.status]}</span>
+    {slot.status !== 'live' && <span class="st">{STATUS[slot.status]}</span>}
     <span class="shine" aria-hidden="true"></span>
   </div>
   <div class="row"><h3>{slot.name}</h3><span class="go" aria-hidden="true">→</span></div>
